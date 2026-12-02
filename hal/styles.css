@@ -28,6 +28,9 @@
 .event-gallery a{display:block;border-radius:8px}
 .event-gallery img{display:block;width:100%;height:auto;border-radius:8px;background:var(--silver)}
 .event-gallery figcaption{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
+.event-recap{margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
+.event-recap>p:not(.eyebrow){max-width:920px;color:var(--muted)}
+.event-gallery--pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:950px){.event-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.site-header nav{flex-wrap:wrap;gap:12px 20px}.event-gallery{grid-template-columns:1fr;gap:28px}.kickoff h2{margin-bottom:28px}.gallery-intro{margin-top:28px}}
 @media print{.event-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.event-gallery figure{break-inside:avoid}}
