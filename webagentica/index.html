@@ -1,16 +1,467 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f37"><meta name="description" content="WebAgentica: an open web of portable AI agents. Create anywhere, host anywhere, run with your own model, memory, tools and budget."><meta property="og:title" content="WebAgentica — The Portable Agent Web"><meta property="og:description" content="Unbundling agent creation, hosting, and execution."><meta property="og:image" content="https://projectnanda.org/webagentica/assets/img/og.png"><meta property="og:url" content="https://projectnanda.org/webagentica/"><link rel="canonical" href="https://projectnanda.org/webagentica/"><title>WebAgentica — The Portable Agent Web</title><link rel="icon" href="assets/img/favicon.svg"><link rel="stylesheet" href="styles.css"></head>
-<body><header class="topbar"><div class="shell header-row"><a class="brand" href="#top"><span class="brandmark">W<span>•</span></span>WebAgentica</a><nav aria-label="Primary navigation"><a href="#idea">The idea</a><a href="#architecture">Architecture</a><a href="#difference">Why different</a><a href="#demo">Demo</a><a href="#research">Research</a></nav><a class="header-link" href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener">GitHub ↗</a></div></header>
-<main id="top">
-<section class="hero shell"><div class="hero-copy"><div class="pill"><span class="dot"></span> Towards an agent-native web</div><h1>The web was built to <em>share pages.</em><br>What if it could <em>share agents?</em></h1><p class="intro">WebAgentica is a proposed open architecture for agents that anyone can create, publish, discover, download and run — with their own model, memory, tools and budget.</p><div class="actions"><a class="button primary" href="#architecture">Explore the architecture <span>↗</span></a><a class="button secondary" href="#film">Watch the film ▶</a></div><p class="meta">An architectural vision building on WebAgents research and the NANDA ecosystem. The package, transport and runtime layers are evolving research proposals.</p></div><div class="hero-aside"><div class="aside-kicker">A NEW UNIT OF THE WEB</div><div class="compare-line"><span>Then</span><strong>webpage.html</strong><small>Render information</small></div><div class="swap">↓</div><div class="compare-line current"><span>Next</span><strong>agent.pkg</strong><small>Execute delegated behavior</small></div><div class="aside-foot">Created by one party. Hosted by another. Run by you.</div></div></section>
-<section class="strip"><div class="shell strip-inner"><span>THE CORE PRINCIPLE</span><strong>Create anywhere.</strong><strong>Host anywhere.</strong><strong>Run anywhere.</strong></div></section>
-<section id="film" class="section shell film"><p class="eyebrow">THE IDEA IN MOTION</p><h2>WebAgentica in about a minute.</h2><p class="section-lede">Jane wants to book a flight. Instead of clicking through an airline's pages, she opens its agent, and it runs in her own browser with her model, her memory and only the permissions she grants.</p><div class="video-shell"><video controls playsinline preload="none" poster="assets/media/webagentica-explainer-poster.jpg"><source src="assets/media/webagentica-explainer.mp4" type="video/mp4"><track kind="captions" src="assets/media/webagentica-explainer.en.vtt" srclang="en" label="English">Your browser does not support embedded video.</video></div><p class="caption">An illustration of the proposed architecture, not a recording of a product. WebAir is a fictional airline; flight results are simulated.</p></section>
-<section id="idea" class="section shell narrow"><p class="eyebrow">01 / THE IDEA</p><h2>Unbundle the agentic web.</h2><p class="section-lede">Today's agent platforms frequently combine the tool that creates an agent, the infrastructure that hosts it, and the compute that executes it. The Web took a different path: page builders, hosts and browsers evolved independently.</p><p>WebAgentica proposes the same separation for portable AI agents. A creator publishes a signed, versioned <code>agent.pkg</code>. A visitor's AgentSurfer retrieves the package, verifies its provenance, requests appropriate permissions and runs it with a chosen model and runtime. The publisher need not pay for every visitor's inference.</p></section>
-<section id="architecture" class="section alt"><div class="shell"><p class="eyebrow">02 / THE ARCHITECTURE</p><h2>Three independent roles. One shared artifact.</h2><p class="section-lede">As HTML connects editors, hosts and browsers, <code>agent.pkg</code> is the proposed interoperable artifact connecting studios, hosting providers and surfers.</p><div class="pipeline"><article class="step"><div class="step-top"><span class="step-number">01</span><span class="symbol">✳</span></div><h3>AgentStudio</h3><p class="role">CREATE</p><p>Describe an agent in natural language. Vibe-code its behavior, workflows and skills, then export a portable package.</p><div class="analogy">Web analogy <b>Page builder / CMS</b></div></article><div class="connector">→</div><article class="step"><div class="step-top"><span class="step-number">02</span><span class="symbol">⬡</span></div><h3>AgentHosting</h3><p class="role">PUBLISH &amp; DISTRIBUTE</p><p>Sign, version, host and make <code>agent.pkg</code> reachable. APTP is the proposed package transport contract.</p><div class="analogy">Web analogy <b>Web hosting / HTTP</b></div></article><div class="connector">→</div><article class="step accent"><div class="step-top"><span class="step-number">03</span><span class="symbol">▶</span></div><h3>AgentSurfer</h3><p class="role">EXPERIENCE &amp; EXECUTE</p><p>Open an agent, grant limited authority, and execute it with your own model, memory, harness, tools and budget.</p><div class="analogy">Web analogy <b>Browser + runtime</b></div></article></div><div class="artifact"><span class="artifact-label">THE PORTABLE CONTRACT</span><strong>agent.pkg</strong><span>Instructions · workflow · skills · dependencies · requirements · signatures</span></div><div class="vm"><div><p class="eyebrow">INSIDE AGENTSURFER</p><h3>AgentVM <span class="concept">conceptual runtime layer</span></h3><p>A portable execution environment that supplies model access and mediates capabilities without letting a downloaded package inherit the visitor's authority automatically.</p></div><div class="vm-chips"><span>Chosen model</span><span>Personal memory</span><span>Approved tools</span><span>Permissions</span><span>Budget</span><span>Audit</span></div></div></div></section>
-<section id="difference" class="section shell"><p class="eyebrow">03 / WHY THIS IS DIFFERENT</p><h2>Not just an agent that clicks websites.</h2><p class="section-lede">Conventional agentic browsing automates existing human-facing pages. AgentSurfer would instead execute behavior deliberately published as an agent package. Browser automation can remain a tool, not the defining architecture.</p><div class="contrast"><div class="contrast-card"><span class="card-eyebrow">AGENTIC BROWSER TODAY</span><h3>Agent drives a webpage</h3><div class="mini-diagram"><span>Visiting AI</span><b>→ clicks →</b><span>Existing website</span></div><p>The visiting agent infers actions from rendered pages and interfaces.</p></div><div class="contrast-card featured"><span class="card-eyebrow">WEBAGENTICA PROPOSAL</span><h3>Browser runs an agent</h3><div class="mini-diagram"><span>Published agent.pkg</span><b>→ executes →</b><span>AgentSurfer</span></div><p>The publisher provides portable behavior; the visitor chooses the intelligence and grants bounded authority.</p></div></div><div class="history"><p class="eyebrow">HISTORICAL PRECEDENT</p><div class="history-items"><div><b>Java / JVM</b><span>Portable bytecode</span></div><div><b>JavaScript / AJAX</b><span>Interactive Web applications</span></div><div><b>WebAssembly</b><span>Sandboxed portable computation</span></div><div><b>WebAgentica</b><span>Portable agent behavior + user-controlled execution</span></div></div><p>Local execution is not new. The proposed distinction is separating the agent publisher from the provider of its intelligence, memory and execution resources.</p></div></section>
-<section class="section alt" id="principles"><div class="shell"><p class="eyebrow">04 / DESIGN PRINCIPLES</p><h2>Openness depends on the boundaries.</h2><div class="principles"><article><span>01</span><h3>Independent choice</h3><p>Any conforming Studio, Hosting service and Surfer should be interchangeable.</p></article><article><span>02</span><h3>Cheap publishing</h3><p>Serving a package is distinct from paying for inference. Compute happens where an agent is run.</p></article><article><span>03</span><h3>Visitor control</h3><p>Choose local or remote models, memory, tools and execution limits.</p></article><article><span>04</span><h3>Verified, not blindly trusted</h3><p>Signatures verify provenance, not safety. Sandboxing and capability grants remain essential.</p></article><article><span>05</span><h3>Open discovery</h3><p>Agents can be resolved and discovered across independent registries and naming systems.</p></article><article><span>06</span><h3>Composable agents</h3><p>Agents and skills can be reused and combined without requiring a single vendor's stack.</p></article></div></div></section>
-<section id="demo" class="section shell"><p class="eyebrow">05 / RESEARCH DEMONSTRATION</p><h2>See an early browser-based prototype.</h2><p class="section-lede">The existing WebAgents research prototype illustrates a signed agent package opened in a browser extension. This is not a demonstration that all proposed WebAgentica or APTP capabilities are implemented.</p><div class="video-shell"><video controls playsinline preload="none" poster="assets/media/webair-demo-poster.jpg"><source src="assets/media/webair-demo.mp4" type="video/mp4">Your browser does not support embedded video.</video></div><p class="caption">WebAir is a fictional demonstration airline. Flight results, prices and bookings shown in the demo are simulated.</p></section>
-<section class="section alt" id="research"><div class="shell"><p class="eyebrow">06 / RESEARCH &amp; OPEN DEVELOPMENT</p><h2>Read the work. Help shape the contracts.</h2><div class="resources"><a href="assets/paper/webagents-cic2026.pdf"><span class="resource-kind">PAPER · PDF</span><strong>WebAgents: Unbundling Agent Creation, Hosting, and Execution</strong><span>Read the underlying research →</span></a><a href="assets/talk/a-browser-for-agents.pdf"><span class="resource-kind">TALK · PDF</span><strong>A Browser for Agents: Toward the Agent-Native Web</strong><span>View the research talk →</span></a><a href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener"><span class="resource-kind">OPEN SOURCE · GITHUB</span><strong>WebAgentica source code</strong><span>Explore code and specifications ↗</span></a><a href="https://nandaindex.org/" target="_blank" rel="noopener"><span class="resource-kind">ECOSYSTEM · DISCOVERY</span><strong>NANDA Index</strong><span>Explore agent discovery infrastructure ↗</span></a></div><div class="status-note"><b>Architecture status.</b> WebAgentica is the proposed umbrella name and architecture described on this page. AgentStudio, AgentHosting/APTP and AgentSurfer/AgentVM describe intended roles and interfaces; conformance across independently built implementations remains a research goal.</div></div></section>
-<section class="closing shell"><p class="eyebrow">THE OPEN QUESTION</p><h2>What would the web look like if publishing an agent were as ordinary as publishing a page?</h2><p>Not a single vendor's platform. A shared foundation for independently created, hosted and executed agents.</p><a href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener" class="button primary">View the code on GitHub ↗</a></section>
-</main><footer><div class="shell footer-row"><strong>WebAgentica</strong><span>Proposed architecture for a portable, agent-native web.</span><div><a href="https://projectnanda.org/">Project NANDA</a><a href="https://www.media.mit.edu/">MIT Media Lab</a><a href="#top">Back to top ↑</a></div></div></footer>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebAgentica: the portable agent web | Project NANDA</title>
+<meta name="description" content="WebAgentica, a Project NANDA research project: an open web of portable AI agents. Create anywhere, host anywhere, run with your own model, memory, tools and budget.">
+<meta name="theme-color" content="#173e41">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Project NANDA">
+<meta property="og:title" content="WebAgentica: the portable agent web">
+<meta property="og:description" content="A Project NANDA research project. Unbundling agent creation, hosting and execution.">
+<meta property="og:image" content="https://projectnanda.org/webagentica/assets/img/og-nanda.png">
+<meta property="og:url" content="https://projectnanda.org/webagentica/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://projectnanda.org/webagentica/">
+<link rel="icon" href="../assets/nanda-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="shell header-row">
+    <div class="lockup">
+      <a class="nanda-logo" href="https://projectnanda.org/" aria-label="Project NANDA home"><img src="../assets/home-screen-logo.svg" alt="Project NANDA" width="150" height="46"></a>
+      <span class="lockup-divider" aria-hidden="true"></span>
+      <a class="brand" href="#top"><span class="brandmark" aria-hidden="true">W<span>•</span></span>WebAgentica</a>
+    </div>
+    <nav class="primary-nav" aria-label="Sections">
+      <a href="#architecture">Architecture</a>
+      <a href="#nanda">In NANDA</a>
+      <a href="#demo">Demo</a>
+      <a href="#hackathon">Hackathon</a>
+      <a href="#events">Events</a>
+      <a href="#research">Research</a>
+    </nav>
+    <a class="header-cta" href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Join the challenge <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="hero shell" id="top">
+  <div class="hero-copy">
+    <p class="crumb"><a href="https://projectnanda.org/">Project NANDA</a> <span aria-hidden="true">/</span> Research</p>
+    <h1>The web was built to <em>share pages.</em><br>What if it could <em>share agents?</em></h1>
+    <p class="intro">WebAgentica is a proposed open architecture for agents that anyone can create, publish, discover, download and run, with their own model, memory, tools and budget.</p>
+    <div class="actions">
+      <a class="button primary" href="#film">Watch the film <span aria-hidden="true">▶</span></a>
+      <a class="button secondary" href="#architecture">Explore the architecture</a>
+      <a class="button secondary" href="#hackathon">Build at the hackathon</a>
+    </div>
+    <p class="meta">A Project NANDA research project at the MIT Media Lab, building on the WebAgents research prototype. The package, transport and runtime layers are evolving research proposals.</p>
+  </div>
+  <div class="hero-aside" aria-label="A new unit of the web">
+    <div class="aside-kicker">A NEW UNIT OF THE WEB</div>
+    <div class="compare-line"><span>Then</span><strong>webpage.html</strong><small>Render information</small></div>
+    <div class="swap" aria-hidden="true">↓</div>
+    <div class="compare-line current"><span>Next</span><strong>agent.pkg</strong><small>Execute delegated behavior</small></div>
+    <div class="aside-foot">Created by one party. Hosted by another. Run by you.</div>
+  </div>
+</section>
+
+<section class="strip" aria-label="The core principle">
+  <div class="shell strip-inner"><span>THE CORE PRINCIPLE</span><strong>Create anywhere.</strong><strong>Host anywhere.</strong><strong>Run anywhere.</strong></div>
+</section>
+
+<!-- ===== Film ===== -->
+<section id="film" class="section shell film">
+  <p class="eyebrow">THE IDEA IN MOTION</p>
+  <h2>WebAgentica in about a minute.</h2>
+  <p class="section-lede">Jane wants to book a flight. Instead of clicking through an airline's pages, she opens its agent, and it runs in her own browser with her model, her memory and only the permissions she grants.</p>
+  <div class="video-shell">
+    <video controls playsinline preload="none" poster="assets/media/webagentica-explainer-poster.jpg">
+      <source src="assets/media/webagentica-explainer.mp4" type="video/mp4">
+      <track kind="captions" src="assets/media/webagentica-explainer.en.vtt" srclang="en" label="English">
+      Your browser does not support embedded video.
+    </video>
+  </div>
+  <p class="caption">An illustration of the proposed architecture, not a recording of a product. WebAir is a fictional airline; flight results are simulated.</p>
+</section>
+
+<!-- ===== 01 The idea ===== -->
+<section id="idea" class="section shell narrow">
+  <p class="eyebrow">01 / THE IDEA</p>
+  <h2>Unbundle the agentic web.</h2>
+  <p class="section-lede">Today's agent platforms frequently combine the tool that creates an agent, the infrastructure that hosts it, and the compute that executes it. The Web took a different path: page builders, hosts and browsers evolved independently.</p>
+  <p>WebAgentica proposes the same separation for portable AI agents. A creator publishes a signed, versioned <code>agent.pkg</code>. A visitor's AgentSurfer retrieves the package, verifies its provenance, requests appropriate permissions and runs it with a chosen model and runtime. The publisher need not pay for every visitor's inference.</p>
+</section>
+
+<!-- ===== 02 Architecture ===== -->
+<section id="architecture" class="section alt">
+  <div class="shell">
+    <p class="eyebrow">02 / THE ARCHITECTURE</p>
+    <h2>Three independent roles. One shared artifact.</h2>
+    <p class="section-lede">As HTML connects editors, hosts and browsers, <code>agent.pkg</code> is the proposed interoperable artifact connecting studios, hosting providers and surfers.</p>
+    <div class="pipeline">
+      <article class="step">
+        <div class="step-top"><span class="step-number">01</span><span class="symbol" aria-hidden="true">✳</span></div>
+        <h3>AgentStudio</h3>
+        <p class="role">CREATE</p>
+        <p>Describe an agent in natural language. Vibe-code its behavior, workflows and skills, then export a portable package.</p>
+        <div class="analogy">Web analogy <b>Page builder / CMS</b></div>
+      </article>
+      <div class="connector" aria-hidden="true">→</div>
+      <article class="step">
+        <div class="step-top"><span class="step-number">02</span><span class="symbol" aria-hidden="true">⬡</span></div>
+        <h3>AgentHosting</h3>
+        <p class="role">PUBLISH &amp; DISTRIBUTE</p>
+        <p>Sign, version, host and make <code>agent.pkg</code> reachable. APTP is the proposed package transport contract.</p>
+        <div class="analogy">Web analogy <b>Web hosting / HTTP</b></div>
+      </article>
+      <div class="connector" aria-hidden="true">→</div>
+      <article class="step accent">
+        <div class="step-top"><span class="step-number">03</span><span class="symbol" aria-hidden="true">▶</span></div>
+        <h3>AgentSurfer</h3>
+        <p class="role">EXPERIENCE &amp; EXECUTE</p>
+        <p>Open an agent, grant limited authority, and execute it with your own model, memory, harness, tools and budget.</p>
+        <div class="analogy">Web analogy <b>Browser + runtime</b></div>
+      </article>
+    </div>
+    <div class="artifact"><span class="artifact-label">THE PORTABLE CONTRACT</span><strong>agent.pkg</strong><span>Instructions · workflow · skills · dependencies · requirements · signatures</span></div>
+    <div class="vm">
+      <div>
+        <p class="eyebrow">INSIDE AGENTSURFER</p>
+        <h3>AgentVM <span class="concept">conceptual runtime layer</span></h3>
+        <p>A portable execution environment that supplies model access and mediates capabilities without letting a downloaded package inherit the visitor's authority automatically.</p>
+      </div>
+      <div class="vm-chips"><span>Chosen model</span><span>Personal memory</span><span>Approved tools</span><span>Permissions</span><span>Budget</span><span>Audit</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 In Project NANDA ===== -->
+<section id="nanda" class="section shell">
+  <p class="eyebrow">03 / WEBAGENTICA IN PROJECT NANDA</p>
+  <h2>Find an agent with NANDA. <em>Run it with WebAgentica.</em></h2>
+  <p class="section-lede">Project NANDA is building the foundational infrastructure for the open agentic web: how billions of AI agents discover each other, verify capabilities and coordinate. WebAgentica adds the step after discovery. The agent a person finds runs on their side, with their own model and only the authority they grant.</p>
+
+  <figure class="journey">
+    <figcaption class="journey-head">
+      <span class="journey-title">One agent's path through Project NANDA</span>
+      <span class="legend"><i class="key key--wa"></i>WebAgentica <i class="key key--nanda"></i>Project NANDA <i class="key key--ietf"></i>IETF draft</span>
+    </figcaption>
+    <ol class="stations">
+      <li class="station station--wa">
+        <span class="station-verb"><b>1</b> Create</span>
+        <h3>AgentStudio</h3>
+        <p>Describe an agent and export a signed, versioned <code>agent.pkg</code>.</p>
+      </li>
+      <li class="station station--wa">
+        <span class="station-verb"><b>2</b> Publish</span>
+        <h3>AgentHosting</h3>
+        <p>Serve the package beside the website, over APTP. No model runs on the host.</p>
+        <a class="companion companion--ietf" href="https://datatracker.ietf.org/doc/draft-raskar-scitt-agent-provenance/" target="_blank" rel="noopener"><span>Provenance</span>Who built and approved it, recorded under the SCITT draft ↗</a>
+      </li>
+      <li class="station station--nanda">
+        <span class="station-verb"><b>3</b> Find</span>
+        <h3>NANDA Index</h3>
+        <p>Resolve a stable agent name to the record that describes the agent and where its package lives.</p>
+        <a class="station-link" href="https://nandaindex.org/" target="_blank" rel="noopener">nandaindex.org ↗</a>
+      </li>
+      <li class="station station--nanda">
+        <span class="station-verb"><b>4</b> Test</span>
+        <h3>NANDA Town</h3>
+        <p>Run agents through planted failures and keep evidence anyone can replay.</p>
+        <a class="station-link" href="https://nanda.town/" target="_blank" rel="noopener">nanda.town ↗</a>
+      </li>
+      <li class="station station--wa station--run">
+        <span class="station-verb"><b>5</b> Run</span>
+        <h3>AgentSurfer</h3>
+        <p>Verify the package, ask the person, then run it with their model, memory, tools and budget.</p>
+        <a class="companion companion--nanda" href="../hal/"><span>Oversight</span>How people steer many agents: Human-Agent fLow (HAL)</a>
+      </li>
+    </ol>
+    <p class="journey-note"><b>A proposed lifecycle.</b> Each station is its own project, and the links between them are research in progress. The WebAgents prototype's Chrome AgentSurfer already defines how a NANDA Index record points to an <code>agent.pkg</code>; resolving against the live index is the next step. Being found is never permission to run: as the NANDA resolution draft puts it, resolution “does not authorize invocation”. The Surfer still verifies the package and asks the person.</p>
+  </figure>
+
+  <p class="roadmap-line"><b>On NANDA's roadmap.</b> WebAgentica sits in Phase 1, where finding an agent should lead to something a person can run, and in Phase 2's edge AI, where the visitor's own model does the work. In the prototype, a 4-bit Qwen3 4B model runs inside Chrome at 44 tokens per second, measured on one laptop (<a href="https://github.com/projnanda/webagentica/blob/main/examples/verification/chrome-inbrowser-e2e.json" target="_blank" rel="noopener">verification record</a>).</p>
+</section>
+
+<!-- ===== 04 Why different ===== -->
+<section id="difference" class="section alt">
+  <div class="shell">
+    <p class="eyebrow">04 / WHY THIS IS DIFFERENT</p>
+    <h2>Not just an agent that clicks websites.</h2>
+    <p class="section-lede">Conventional agentic browsing automates existing human-facing pages. AgentSurfer would instead execute behavior deliberately published as an agent package. Browser automation can remain a tool, not the defining architecture.</p>
+    <div class="contrast">
+      <div class="contrast-card">
+        <span class="card-eyebrow">AGENTIC BROWSER TODAY</span>
+        <h3>Agent drives a webpage</h3>
+        <div class="mini-diagram"><span>Visiting AI</span><b>→ clicks →</b><span>Existing website</span></div>
+        <p>The visiting agent infers actions from rendered pages and interfaces.</p>
+      </div>
+      <div class="contrast-card featured">
+        <span class="card-eyebrow">WEBAGENTICA PROPOSAL</span>
+        <h3>Browser runs an agent</h3>
+        <div class="mini-diagram"><span>Published agent.pkg</span><b>→ executes →</b><span>AgentSurfer</span></div>
+        <p>The publisher provides portable behavior; the visitor chooses the intelligence and grants bounded authority.</p>
+      </div>
+    </div>
+    <div class="history">
+      <p class="eyebrow">HISTORICAL PRECEDENT</p>
+      <div class="history-items">
+        <div><b>Java / JVM</b><span>Portable bytecode</span></div>
+        <div><b>JavaScript / AJAX</b><span>Interactive Web applications</span></div>
+        <div><b>WebAssembly</b><span>Sandboxed portable computation</span></div>
+        <div class="now"><b>WebAgentica</b><span>Portable agent behavior + user-controlled execution</span></div>
+      </div>
+      <p>Local execution is not new. The proposed distinction is separating the agent publisher from the provider of its intelligence, memory and execution resources.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 Principles ===== -->
+<section id="principles" class="section shell">
+  <p class="eyebrow">05 / DESIGN PRINCIPLES</p>
+  <h2>Openness depends on the boundaries.</h2>
+  <div class="principles">
+    <article><span>01</span><h3>Independent choice</h3><p>Any conforming Studio, Hosting service and Surfer should be interchangeable.</p></article>
+    <article><span>02</span><h3>Cheap publishing</h3><p>Serving a package is distinct from paying for inference. Compute happens where an agent is run.</p></article>
+    <article><span>03</span><h3>Visitor control</h3><p>Choose local or remote models, memory, tools and execution limits.</p></article>
+    <article><span>04</span><h3>Verified, not blindly trusted</h3><p>Signatures verify provenance, not safety. Sandboxing and capability grants remain essential.</p></article>
+    <article><span>05</span><h3>Open discovery</h3><p>Agents can be resolved and discovered across independent registries and naming systems, such as the <a href="https://nandaindex.org/" target="_blank" rel="noopener">NANDA Index</a>.</p></article>
+    <article><span>06</span><h3>Composable agents</h3><p>Agents and skills can be reused and combined without requiring a single vendor's stack.</p></article>
+  </div>
+</section>
+
+<!-- ===== 06 Demo ===== -->
+<section id="demo" class="section alt">
+  <div class="shell">
+    <p class="eyebrow">06 / RESEARCH DEMONSTRATION</p>
+    <h2>See an early browser-based prototype.</h2>
+    <p class="section-lede">The existing WebAgents research prototype illustrates a signed agent package opened in a browser extension. This is not a demonstration that all proposed WebAgentica or APTP capabilities are implemented.</p>
+    <div class="video-shell">
+      <video controls playsinline preload="none" poster="assets/media/webair-demo-poster.jpg">
+        <source src="assets/media/webair-demo.mp4" type="video/mp4">
+        Your browser does not support embedded video.
+      </video>
+    </div>
+    <p class="caption">WebAir is a fictional demonstration airline. Flight results, prices and bookings shown in the demo are simulated.</p>
+  </div>
+</section>
+
+<!-- ===== 07 Hackathon ===== -->
+<section id="hackathon" class="section deep">
+  <div class="shell">
+    <div class="hack-grid">
+      <div class="hack-copy">
+        <p class="eyebrow">07 / BUILD WITH US</p>
+        <h2>Join the Open Agentic Web Challenge.</h2>
+        <p class="section-lede">A global, online hackathon to build the open-source building blocks of an agentic web. It is hosted by Cognizant with technology contributions from Cognizant AI Lab, the MIT Media Lab's NANDA program, Mozilla Otari and AWS, and lists WebAgentica and the NANDA Index among the resources builders can draw on.</p>
+        <div class="actions">
+          <a class="button bright" href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Join on Devpost <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" target="_blank" rel="noopener">Read the specification <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="https://worldwideagenticweb.org/" target="_blank" rel="noopener">World Wide Agentic Web <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="hack-facts">
+        <div class="fact fact--deadline">
+          <dt>Submissions close</dt>
+          <dd><strong>11 January 2027</strong><span>16:00 UTC</span><span class="countdown" id="countdown" data-deadline="2027-01-11T16:00:00Z" hidden></span></dd>
+        </div>
+        <div class="fact"><dt>Prizes</dt><dd>$10,000 in cash, plus Mozilla Otari credits</dd></div>
+        <div class="fact"><dt>Format</dt><dd>Online, open worldwide (eligibility in the rules)</dd></div>
+        <div class="fact"><dt>Judges</dt><dd>Babak Hodjat (Cognizant) · Ramesh Raskar (MIT and Project NANDA) · Risto Miikkulainen (UT Austin)</dd></div>
+        <div class="fact"><dt>Winners</dt><dd>Announced at Davos 2027</dd></div>
+      </dl>
+    </div>
+
+    <h3 class="subhead subhead--light">What you could build</h3>
+    <div class="ideas">
+      <article class="idea"><span class="idea-tag">Agentify a website</span><p>Give a site an agent that runs in the visitor's browser, on the visitor's own model.</p></article>
+      <article class="idea"><span class="idea-tag">Find and trust</span><p>Help agents find and trust each other: discovery, signatures, provenance.</p></article>
+      <article class="idea"><span class="idea-tag">Reusable component</span><p>A permission prompt, a budget meter, a verifier: pieces every team can reuse.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 Events ===== -->
+<section id="events" class="section shell">
+  <p class="eyebrow">08 / EVENTS</p>
+  <h2>Talks, papers and <em>what comes next.</em></h2>
+
+  <h3 class="subhead">Coming up</h3>
+  <div class="upcoming">
+    <article class="up">
+      <div class="date-block"><span class="date-day">13</span><span class="date-month">Dec 2026</span></div>
+      <div class="up-body">
+        <span class="up-kind">Project NANDA workshop · Atlanta, Georgia</span>
+        <h4>1st NeurIPS Workshop on Agentic Web</h4>
+        <p>A day on decentralized, continually adapting agent ecosystems at NeurIPS 2026, with a hands-on session on deploying your agent to the agentic web.</p>
+        <a class="text-link" href="../workshops/neurips26/">Workshop page →</a>
+      </div>
+    </article>
+    <article class="up">
+      <div class="date-block"><span class="date-day">11</span><span class="date-month">Jan 2027</span></div>
+      <div class="up-body">
+        <span class="up-kind">Hackathon deadline · Online</span>
+        <h4>Open Agentic Web Challenge closes</h4>
+        <p>Submit on Devpost by 16:00 UTC. Winners are announced at Davos 2027.</p>
+        <a class="text-link" href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Devpost ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="subhead">Past talks and papers</h3>
+  <div class="past">
+    <article class="event">
+      <img src="assets/img/events/2026-12-01-cambridge-lightning-talk.jpg" alt="Closing slide of the lightning talk: websites no longer just serve pages, they can serve downloadable AI agents." width="960" height="540" loading="lazy">
+      <div class="event-body">
+        <span class="event-when">1 December 2026 · Cambridge, Massachusetts</span>
+        <h4>Celebrate a Year in Agentic Networks</h4>
+        <p>Lightning talk “WebAgentica: The Portable Agent Web” by Dario Fenoglio, at Project NANDA's Boston gathering.</p>
+        <div class="event-links"><a href="https://luma.com/ctyjzipd" target="_blank" rel="noopener">Event page ↗</a></div>
+      </div>
+    </article>
+    <article class="event">
+      <img src="assets/img/events/2026-11-06-ieee-tps-talk.jpg" alt="Title slide of the talk A Browser for Agents: Toward the Agent-Native Web." width="960" height="540" loading="lazy">
+      <div class="event-body">
+        <span class="event-when">6 November 2026 · San Jose, California</span>
+        <h4>1st IEEE NANDA Workshop at IEEE TPS 2026</h4>
+        <p>Talk “A Browser for Agents: Toward the Agent-Native Web” by Dario Fenoglio. The workshop's fourth panel asked the question WebAgentica answers: does the agentic web need a common agent building and package format?</p>
+        <div class="event-links"><a href="assets/talk/a-browser-for-agents.pdf">Slides (PDF)</a><a href="../workshops/ieeetps26/">Workshop archive →</a></div>
+      </div>
+    </article>
+    <article class="event">
+      <img src="assets/img/events/cic-2026-paper.jpg" alt="First page of the paper WebAgents: Unbundling Agent Creation, Hosting, and Execution for an Agent-Native Web." width="960" height="540" loading="lazy">
+      <div class="event-body">
+        <span class="event-when">4–6 November 2026 · San Jose, California</span>
+        <h4>The research paper behind WebAgentica</h4>
+        <p>“WebAgents: Unbundling Agent Creation, Hosting, and Execution for an Agent-Native Web”, presented at IEEE CIC 2026, co-located with IEEE TPS 2026 and its NANDA workshop.</p>
+        <div class="event-links"><a href="assets/paper/webagents-cic2026.pdf">Paper (PDF)</a><a href="https://cic.ieee-cs.org/2026/" target="_blank" rel="noopener">IEEE CIC 2026 ↗</a></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 09 Research ===== -->
+<section id="research" class="section alt">
+  <div class="shell">
+    <p class="eyebrow">09 / RESEARCH &amp; OPEN DEVELOPMENT</p>
+    <h2>Read the work. Help shape the contracts.</h2>
+    <div class="resources">
+      <a href="assets/paper/webagents-cic2026.pdf">
+        <span class="resource-kind">PAPER · IEEE CIC 2026</span>
+        <strong>WebAgents: Unbundling Agent Creation, Hosting, and Execution for an Agent-Native Web</strong>
+        <span class="resource-meta">Dario Fenoglio, Martin Gjoreski, Marc Langheinrich, Pradyumna Chari, Ramesh Raskar</span>
+        <span class="resource-go">Read the paper (PDF) →</span>
+      </a>
+      <a href="assets/talk/a-browser-for-agents.pdf">
+        <span class="resource-kind">TALK · NANDA @ IEEE TPS 2026</span>
+        <strong>A Browser for Agents: Toward the Agent-Native Web</strong>
+        <span class="resource-meta">Slides from the 1st IEEE NANDA Workshop</span>
+        <span class="resource-go">View the slides (PDF) →</span>
+      </a>
+      <a href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener">
+        <span class="resource-kind">OPEN SOURCE · GITHUB</span>
+        <strong>WebAgentica source code</strong>
+        <span class="resource-meta">Two runtimes, example agents, specifications and the conformance suite</span>
+        <span class="resource-go">Explore the code ↗</span>
+      </a>
+      <a href="https://www.media.mit.edu/projects/webagentica/overview/" target="_blank" rel="noopener">
+        <span class="resource-kind">MIT MEDIA LAB · PROJECT PAGE</span>
+        <strong>WebAgentica with NANDA</strong>
+        <span class="resource-meta">The project in the Media Lab's NANDA group</span>
+        <span class="resource-go">Open the project page ↗</span>
+      </a>
+      <a href="https://nandaindex.org/" target="_blank" rel="noopener">
+        <span class="resource-kind">PROJECT NANDA · DISCOVERY</span>
+        <strong>NANDA Index</strong>
+        <span class="resource-meta">A global switchboard for the agentic web</span>
+        <span class="resource-go">Explore agent discovery ↗</span>
+      </a>
+      <a href="https://nanda.town/" target="_blank" rel="noopener">
+        <span class="resource-kind">PROJECT NANDA · TESTBED</span>
+        <strong>NANDA Town</strong>
+        <span class="resource-meta">An open-source testbed for agent protocols</span>
+        <span class="resource-go">Visit the town ↗</span>
+      </a>
+    </div>
+
+    <div class="drafts">
+      <div class="drafts-head">
+        <span class="resource-kind">STANDARDS · IETF INTERNET-DRAFTS</span>
+        <p>Work in progress at the IETF that this architecture connects to.</p>
+      </div>
+      <ul>
+        <li><a href="https://datatracker.ietf.org/doc/draft-raskar-net4ai-agent-portability/" target="_blank" rel="noopener">Architecture for Portable AI Agent Workloads Across Internet Runtimes ↗</a><span>Separates authoring, packaging and distribution, and execution, and keeps what a workload requires apart from what it is authorized to use.</span></li>
+        <li><a href="https://datatracker.ietf.org/doc/draft-raskar-scitt-agent-provenance/" target="_blank" rel="noopener">SCITT Profile for Portable AI Agent Package Provenance ↗</a><span>Who authored, built, approved or withdrew a package, recorded transparently and bound to the package's digest.</span></li>
+        <li><a href="https://datatracker.ietf.org/doc/draft-raskar-agentic-web-federated-resolution/" target="_blank" rel="noopener">Registry-Assisted Resolution for Known Subjects Without DNS Discovery Anchors ↗</a><span>Finding an agent whose publisher controls no DNS name. NandaIndex is one reference implementation, and resolution does not authorize invocation.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Closing ===== -->
+<section class="closing shell">
+  <p class="eyebrow">THE OPEN QUESTION</p>
+  <h2>What would the web look like if publishing an agent were as ordinary as publishing a page?</h2>
+  <p>Not a single vendor's platform. A shared foundation for independently created, hosted and executed agents.</p>
+  <div class="actions actions--center">
+    <a class="button primary" href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener">Join the challenge <span aria-hidden="true">↗</span></a>
+    <a class="button secondary" href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="button secondary" href="https://discord.gg/BxnPBEqd88" target="_blank" rel="noopener">Join the NANDA Discord <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="contact">Questions about WebAgentica: <a href="mailto:fenogd@mit.edu">fenogd@mit.edu</a></p>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="https://projectnanda.org/" aria-label="Project NANDA home"><img src="../brandkit/assets/ProjectNANDA-FullLogo-White-Transparent.svg" alt="Project NANDA" width="170" height="46" loading="lazy"></a>
+        <p>WebAgentica is part of Project NANDA, which is building the foundational infrastructure for the Open Agentic Web: an open ecosystem where AI agents can discover one another, verify capabilities, communicate and collaborate across organizations and platforms.</p>
+      </div>
+      <nav class="footer-cols" aria-label="Project NANDA links">
+        <div>
+          <h4>Project NANDA</h4>
+          <a href="https://projectnanda.org/">projectnanda.org</a>
+          <a href="https://www.media.mit.edu/groups/nanda/overview/" target="_blank" rel="noopener">Research at the MIT Media Lab</a>
+          <a href="../hal/">Human-Agent fLow (HAL)</a>
+          <a href="https://nandaindex.org/" target="_blank" rel="noopener">NANDA Index</a>
+          <a href="https://nanda.town/" target="_blank" rel="noopener">NANDA Town</a>
+        </div>
+        <div>
+          <h4>Community</h4>
+          <a href="https://github.com/projnanda" target="_blank" rel="noopener">GitHub @projnanda</a>
+          <a href="https://www.youtube.com/@ProjectNANDA" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://discord.gg/BxnPBEqd88" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.linkedin.com/company/projectnanda/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://projectnanda.substack.com/" target="_blank" rel="noopener">Substack</a>
+        </div>
+        <div>
+          <h4>WebAgentica</h4>
+          <a href="#film">The film</a>
+          <a href="#hackathon">The hackathon</a>
+          <a href="https://github.com/projnanda/webagentica" target="_blank" rel="noopener">Source code</a>
+          <a href="https://www.media.mit.edu/projects/webagentica/overview/" target="_blank" rel="noopener">Media Lab project page</a>
+          <a href="#main">Back to top ↑</a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>WebAgentica describes proposed formats and roles, not standards. WebAir is a fictional airline: its flights, prices and bookings are simulated.</p>
+      <p>© 2026 Project NANDA</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var el = document.getElementById("countdown");
+  if (!el) return;
+  var left = Date.parse(el.getAttribute("data-deadline")) - Date.now();
+  if (isNaN(left)) return;
+  var days = Math.ceil(left / 86400000);
+  el.textContent = left <= 0 ? "Submissions are closed" : days === 1 ? "1 day left" : days + " days left";
+  el.hidden = false;
+})();
+</script>
+</body>
+</html>
