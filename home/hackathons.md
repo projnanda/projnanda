@@ -21,7 +21,7 @@ NANDA Hackathons bring together developers, researchers, and builders from acros
 
 We are currently planning our upcoming hackathons with partners from academic, developer, and venture ecosystems. 
 
-If you are interested in hosting, sponsoring, or partnering for a local or global NANDA hackathon, reach out to us at [ashutosh@agenticnet.org](mailto:ashutosh@agenticnet.org).
+If you are interested in hosting, sponsoring, or partnering for a local or global NANDA hackathon, reach out to us via [our contact form](#/home?id=lets-talk).
 
 ---
 

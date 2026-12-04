@@ -1308,13 +1308,6 @@ We believe the web must evolve from static content to autonomous actors. **Join 
     <textarea name="message" placeholder="Your Message" rows="5" required style="padding: 14px 18px; border: 1px solid #e2e5eb; border-radius: 10px; font-size: 1rem; font-family: inherit; outline: none; resize: vertical; transition: border-color 0.2s ease; background: #fff;" onfocus="this.style.borderColor='#000'" onblur="this.style.borderColor='#e2e5eb'"></textarea>
     <button type="submit" style="padding: 16px 32px; background: #000; color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.background='#333'; this.style.transform='translateY(-2px)'" onmouseout="this.style.background='#000'; this.style.transform='translateY(0)'">Send Message</button>
   </form>
-
-  <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e5eb; text-align: center;">
-    <p style="margin: 0; color: #555; font-size: 0.95rem;">
-      <strong style="color: #000;">Or email us directly:</strong> 
-      <a href="mailto:ashutosh@agenticnet.org" style="color: #000; font-weight: 600; margin-left: 6px;">ashutosh@agenticnet.org</a>
-    </p>
-  </div>
 </div>
 
 ---

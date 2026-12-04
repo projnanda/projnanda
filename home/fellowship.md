@@ -19,7 +19,7 @@
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScoYg90Ex5IOpBzuSxbnjwjSssJD4rw5U2GpShxACE5t0N4Lw/viewform" class="fellowship-cta" style="background: linear-gradient(135deg, #d8dde5, #a7adb8); color: #000; padding: clamp(12px, 3vw, 16px) clamp(24px, 6vw, 36px); border-radius: 12px; text-decoration: none; font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.4rem); border: 2px solid #7f3b3bff; box-shadow: 0 8px 30px rgba(188, 191, 199, 0.45);">
       Apply for Fellowship
     </a>
-    <a href="mailto:ashutosh@agenticnet.org?subject=Project%20NANDA%20Fellowship%20Sponsorship" class="fellowship-cta" style="background: transparent; color: #d8dde5; padding: clamp(12px, 3vw, 16px) clamp(24px, 6vw, 36px); border-radius: 12px; text-decoration: none; font-weight: 800; font-size: clamp(0.9rem, 2.5vw, 1.05rem); border: 2px solid #d8dde5; text-align: center; display: flex; flex-direction: column; align-items: center;">
+    <a href="#/home?id=lets-talk" class="fellowship-cta" style="background: transparent; color: #d8dde5; padding: clamp(12px, 3vw, 16px) clamp(24px, 6vw, 36px); border-radius: 12px; text-decoration: none; font-weight: 800; font-size: clamp(0.9rem, 2.5vw, 1.05rem); border: 2px solid #d8dde5; text-align: center; display: flex; flex-direction: column; align-items: center;">
       <span>Fund a Fellowship</span>
       <span style="font-size: clamp(0.75rem, 2vw, 0.85rem); font-weight: 600; margin-top: 4px;">See sponsor benefits below</span>
     </a>
@@ -204,7 +204,7 @@
   </div>
 
   <div style="text-align: center; margin-top: 10px;">
-    <a href="mailto:ashutosh@agenticnet.org?subject=Project%20NANDA%20Fellowship%20Sponsorship" style="background: linear-gradient(135deg, #d8dde5, #a7adb8); color: #000; padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 40px); border-radius: 12px; text-decoration: none; font-weight: 800; font-size: clamp(0.9rem, 2.2vw, 1.05rem); border: 2px solid #d8dde5; box-shadow: 0 8px 30px rgba(217, 221, 229, 0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90vw; display: inline-block;">Discuss sponsorships →</a>
+    <a href="#/home?id=lets-talk" style="background: linear-gradient(135deg, #d8dde5, #a7adb8); color: #000; padding: clamp(12px, 3vw, 16px) clamp(20px, 4vw, 40px); border-radius: 12px; text-decoration: none; font-weight: 800; font-size: clamp(0.9rem, 2.2vw, 1.05rem); border: 2px solid #d8dde5; box-shadow: 0 8px 30px rgba(217, 221, 229, 0.45); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90vw; display: inline-block;">Discuss sponsorships →</a>
   </div>
 </div>
 
@@ -215,7 +215,7 @@
   <p style="margin: 0 0 16px 0; color: #2c3e50; line-height: 1.7;">Apply to a cohort, contribute code, or fund the next wave of builders creating the open agentic web.</p>
   <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
     <a href="https://docs.google.com/forms/d/e/1FAIpQLScoYg90Ex5IOpBzuSxbnjwjSssJD4rw5U2GpShxACE5t0N4Lw/viewform" style="background: linear-gradient(135deg, #d8dde5, #a7adb8); color: #000; padding: clamp(10px, 2.5vw, 12px) clamp(20px, 5vw, 30px); border-radius: 10px; text-decoration: none; font-weight: 700; border: 2px solid #d8dde5; font-size: clamp(0.9rem, 2.2vw, 1rem);">Apply now</a>
-    <a href="mailto:ashutosh@agenticnet.org?subject=Project%20NANDA%20Fellowship%20Sponsorship" style="background: #000; color: #d8dde5; padding: clamp(10px, 2.5vw, 12px) clamp(20px, 5vw, 30px); border-radius: 10px; text-decoration: none; font-weight: 700; border: 2px solid #d8dde5; font-size: clamp(0.9rem, 2.2vw, 1rem);">Discuss sponsorships</a>
+    <a href="#/home?id=lets-talk" style="background: #000; color: #d8dde5; padding: clamp(10px, 2.5vw, 12px) clamp(20px, 5vw, 30px); border-radius: 10px; text-decoration: none; font-weight: 700; border: 2px solid #d8dde5; font-size: clamp(0.9rem, 2.2vw, 1rem);">Discuss sponsorships</a>
   </div>
 </div>
 
