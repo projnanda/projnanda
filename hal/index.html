@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191c">
+  <title>Human-Agent fLow (HAL) | Project NANDA</title>
+  <meta name="description" content="How can people understand, steer, and govern AI agents? Explore HAL research, the kickoff, and proposed roundtables and hackathons.">
+  <meta property="og:title" content="Human-Agent fLow (HAL) | Project NANDA">
+  <meta property="og:description" content="Research and shared experiments on how people work with AI agents, from one assistant to a population of agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://projectnanda.org/hal/">
+  <link rel="canonical" href="https://projectnanda.org/hal/">
+  <link rel="icon" href="../assets/nanda-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2fd0aaf72f4d">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="https://projectnanda.org/" aria-label="Project NANDA home"><img src="../assets/home-screen-logo.svg" alt="Project NANDA" width="190" height="54"></a>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#upcoming-events">Upcoming</a><a href="#previous-events">Past events</a><a href="#resources">Build</a></nav>
+    <a class="header-interest" href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Register interest</a>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Project NANDA / Research and community</p>
+        <h1 id="page-title">Human-Agent<br><span>fLow (HAL)</span></h1>
+        <p class="hero-question">How can people understand and influence a population of AI agents?</p>
+        <p class="lede">HAL explores how people work with agents, from one assistant to networks of agents built by different people. The aim is meaningful human participation as agent activity grows.</p>
+        <div class="actions"><a class="button primary" href="#watch"><span aria-hidden="true">&#9654;</span> Watch the video</a><a class="button secondary" href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf">Read the paper <span class="file-kind">PDF</span></a><a class="button secondary" href="#upcoming-events">See upcoming events</a></div>
+      </div>
+      <aside class="scales" aria-labelledby="scales-title">
+        <p class="eyebrow" id="scales-title">People and agents at three scales</p>
+        <div class="scale"><span class="level">HAL 1</span><div><h2>One person, one agent</h2><p>Work on a shared task and give direct feedback.</p></div></div>
+        <div class="scale"><span class="level">HAL 2</span><div><h2>One person, a team of agents</h2><p>Change plans, roles, and budgets as the work unfolds.</p></div></div>
+        <div class="scale"><span class="level">HAL 3</span><div><h2>Many people, a population of agents</h2><p>Coordinate across different goals, owners, and authority.</p></div></div>
+        <p class="scale-note">The paper studies how human participation changes at each scale.</p>
+      </aside>
+    </section>
+
+    <section id="watch" class="video-section shell" aria-labelledby="video-title">
+      <div class="video-heading">
+        <div><p class="eyebrow">Featured video / Introduction to HAL</p><h2 id="video-title">Who Watches the Swarm?</h2><p>An introduction to HAL with Peter Danenberg, Vedh Krishnan, and Ramesh Raskar.</p></div>
+        <a class="button secondary" href="https://www.youtube.com/watch?v=QLIBxC357HE">Watch on YouTube <span aria-hidden="true">&#8599;</span></a>
+      </div>
+      <iframe class="video-player" width="1180" height="664" src="https://www.youtube-nocookie.com/embed/QLIBxC357HE" title="Who Watches the Swarm? Introduction to HAL with Peter Danenberg, Vedh Krishnan, and Ramesh Raskar" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </section>
+
+    <section class="flow-section shell" aria-labelledby="flow-title">
+      <h2 id="flow-title">The HAL flow channel</h2>
+      <figure class="flow-figure">
+        <a href="assets/flow-channel.png"><img src="assets/flow-channel.png" width="1645" height="1479" loading="lazy" decoding="async" alt="Graph of human complexity against agent-network complexity. HAL 1, HAL 2, and HAL 3 progress within a diagonal flow channel between oversight that exceeds need and oversight that cannot keep up."></a>
+        <figcaption>
+          <p>Human participation and oversight need to adapt as agent networks become more complex. The paper's graph shows HAL 1, HAL 2, and HAL 3 within the flow channel.</p>
+          <p class="figure-links"><a href="assets/flow-channel.png">View the full-size graph</a><span>Source: <a href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf#page=2">Who Watches the Swarm?, Figure 1</a></span></p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="research" class="section research">
+      <div class="shell research-grid">
+        <div><p class="eyebrow">The research</p><h2>Research on<br>human oversight</h2><p>Agent populations can generate more activity than people can review. HAL proposes a hierarchy that turns activity into cases requiring human judgment, within a fixed budget of human attention.</p><p>People set policy and can change what the lower levels look for. They can investigate, challenge agents, revise a plan, or change the rules.</p></div>
+        <div class="hierarchy" aria-label="Proposed oversight hierarchy">
+          <div><span>Protocol checks</span><p>Reject actions that break enforceable rules.</p></div>
+          <div><span>Rule monitors</span><p>Check activity for known problems.</p></div>
+          <div><span>Models</span><p>Group unusual activity and investigate cases.</p></div>
+          <div class="human-tier"><span>Human judgment</span><p>Decide uncertain cases and change policy.</p></div>
+          <p class="diagram-caption">A proposed hierarchy. Each level passes unresolved cases to the next.</p>
+        </div>
+        <div class="research-note"><p><strong>Safety and human agency are separate questions.</strong> The proposed evaluation measures missed attacks, false alarms, and completed work. It also asks whether people understand the activity and can change its outcome.</p><p>The hierarchy is a hypothesis to test. The paper describes a five-agent marketplace prototype and larger experiments that are proposed work.</p></div>
+      </div>
+    </section>
+
+    <section id="discussions" class="section shell">
+      <div class="section-heading"><p class="eyebrow">Proposed roundtables and hackathons</p><h2>Proposed roundtables<br>and hackathons</h2><p>We propose regular sessions that combine discussion, guided building, and demos. Participants could return with improved agents and oversight tools and compare what they learned.</p></div>
+      <p class="eyebrow">Proposed discussion topics</p>
+      <div class="topic-grid">
+        <article><h3>Human interaction and agency</h3><p>How can people steer agent teams during a task, correct behavior, and build their own skills?</p></article>
+        <article><h3>Oversight and evaluation</h3><p>Which cases need a person, and how can experiments reveal what monitors miss?</p></article>
+        <article><h3>Governance and emergent behavior</h3><p>Who can change the rules, and how can people study behavior that no participant explicitly designed?</p></article>
+      </div>
+      <div class="session-note"><p><strong>Topics are proposed discussion areas.</strong> The public proposal is to meet every other month in Mountain View and Cambridge. Dates and venues for the recurring series are still being planned. The next scheduled events are listed below.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Share your interests in the planning form</a></div>
+    </section>
+
+    <section id="upcoming-events" class="section shell" aria-labelledby="upcoming-title">
+      <div class="section-heading">
+        <p class="eyebrow">Join the next HAL sessions</p>
+        <h2 id="upcoming-title">Upcoming events</h2>
+        <p>Join Peter Danenberg, Ramesh Raskar, and Vedh Krishnan to discuss how people can understand and influence networks of AI agents.</p>
+      </div>
+      <div class="upcoming-grid">
+        <article class="upcoming-card" aria-labelledby="neurips-social-title">
+          <p class="eyebrow"><time datetime="2026-12-12">Saturday, December 12, 2026</time></p>
+          <h3 id="neurips-social-title">NeurIPS social: Human-Agent fLow</h3>
+          <p class="event-time"><time datetime="2026-12-12T16:00:00-05:00">4:00 to 5:00 PM Eastern</time><br>In person / Atlanta, Georgia</p>
+          <p>An informal gathering to discuss HAL research, NANDA Town, human oversight, and ideas for future collaborations.</p>
+          <p class="event-note">An independently organized community gathering, not an official NeurIPS event.</p>
+          <a class="button primary" href="https://luma.com/v5hh8375" aria-label="Request to join on Luma: NeurIPS HAL social">Request to join on Luma <span aria-hidden="true">&#8599;</span></a>
+        </article>
+        <article class="upcoming-card" aria-labelledby="hal-online-title">
+          <p class="eyebrow"><time datetime="2026-12-15">Tuesday, December 15, 2026</time></p>
+          <h3 id="hal-online-title">HAL 1: Demos &amp; live Q&amp;A</h3>
+          <p class="event-time"><time datetime="2026-12-15T12:00:00-05:00">12:00 to 1:00 PM Eastern</time><br>9:00 to 10:00 AM Pacific / Online</p>
+          <p>A live online session with research updates, NANDA Town and Roblox demos, and questions about working with agents.</p>
+          <p class="event-note">Bring a question, project, or experiment. You do not need a finished agent to join.</p>
+          <a class="button primary" href="https://luma.com/vvcu4eza" aria-label="Request to join on Luma: December 15 HAL online session">Request to join on Luma <span aria-hidden="true">&#8599;</span></a>
+        </article>
+      </div>
+      <p class="upcoming-registration">Registration requires host approval. Approved guests receive the venue or online joining details through Luma.</p>
+    </section>
+
+    <section id="previous-events" class="section kickoff" aria-labelledby="events-title">
+      <div class="shell">
+        <h2 id="events-title">Previous events and photos</h2>
+        <div class="kickoff-grid">
+          <div><p class="eyebrow">November 20, 2026 / Mountain View</p><h3 id="kickoff-title" class="event-title">The HAL kickoff at Google</h3><p>The kickoff at Google Mountain View, held with the Gemini Meetup community, received more than 600 registrations, according to the public recap.</p></div>
+          <div><p>Participants explored monitors that escalate uncertain cases, experiments on false claims affecting agents' purchasing decisions, and tools that flag suspicious activity with evidence for human review.</p><p>Peter Danenberg, Ramesh Raskar, and Vedh Krishnan are exploring how people understand and influence networks of independently built agents.</p><a class="inline-link" href="https://www.linkedin.com/posts/raskar_our-november-20-nanda-human-agent-flow-hal-ugcPost-7531406967580475392-BDht/">Read Ramesh Raskar's public recap</a></div>
+        </div>
+        <p class="gallery-intro">Photos from the kickoff at Google Mountain View. Select a photo to view it full size.</p>
+        <div class="event-gallery">
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/hal-presentation.jpg" aria-label="View full-size photo of the HAL presentation">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/hal-presentation-960.webp" width="960" height="723" loading="lazy" decoding="async" alt="Two presenters in front of the Who watches the swarm? title slide, with participants seated at tables.">
+            </a>
+            <figcaption>The HAL presentation</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/audience-discussion.jpg" aria-label="View full-size photo of the audience discussion">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/audience-discussion-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="Two speakers with microphones addressing participants in a tiered auditorium.">
+            </a>
+            <figcaption>Discussion with the audience</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/talks-and-demos.jpg" aria-label="View full-size photo of talks and demonstrations">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/talks-and-demos-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="A presenter beside a Project NANDA banner speaking to participants with laptops.">
+            </a>
+            <figcaption>Talks and demonstrations</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/roblox-demo.jpg" aria-label="View full-size photo of the Roblox agent demonstration">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/roblox-demo-960.webp" width="960" height="723" loading="lazy" decoding="async" alt="Two presenters beside a projected agent demonstration in Roblox.">
+            </a>
+            <figcaption>An agent demonstration in Roblox</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/community-conversation.jpg" aria-label="View full-size photo of the conversation with participants">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/community-conversation-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="A speaker holding a microphone at the front of a full auditorium.">
+            </a>
+            <figcaption>Conversation with participants</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/events/google-hal-kickoff-2026-11-20/google-gathering.jpg" aria-label="View full-size photo of the Google Mountain View gathering">
+              <img src="assets/events/google-hal-kickoff-2026-11-20/google-gathering-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="A wide view of two speakers and the audience at the Google Mountain View gathering.">
+            </a>
+            <figcaption>The Google Mountain View gathering</figcaption>
+          </figure>
+        </div>
+        <article id="celebrating-a-year-in-agentic-networks" class="event-recap" aria-labelledby="cambridge-event-title">
+          <p class="eyebrow">Cambridge</p>
+          <h3 id="cambridge-event-title" class="event-title">Celebrating a Year in Agentic Networks</h3>
+          <p>Researchers, builders, technologists, and investors came together in Cambridge to reflect on the progress of Agentic AI in 2026 and explore the road ahead for an open, interoperable agentic web.</p>
+          <p class="gallery-intro">Select a photo to view it full size.</p>
+          <div class="event-gallery event-gallery--pair">
+            <figure>
+              <a href="assets/events/celebrating-a-year-in-agentic-networks/hal-and-halhack.png" aria-label="View full-size photo of the HAL and HALHack introduction in Cambridge">
+                <img src="assets/events/celebrating-a-year-in-agentic-networks/hal-and-halhack-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="A speaker holding a microphone beside a HAL and HALHack title slide and a Foundation for Agentic Networks banner.">
+              </a>
+              <figcaption>Introducing HAL and HALHack</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/events/celebrating-a-year-in-agentic-networks/hal-levels-presentation.png" aria-label="View full-size photo of the HAL levels presentation in Cambridge">
+                <img src="assets/events/celebrating-a-year-in-agentic-networks/hal-levels-presentation-960.webp" width="960" height="720" loading="lazy" decoding="async" alt="Participants watching a speaker present the three levels of Human-Agent fLow and the oversight graph at the Cambridge gathering.">
+              </a>
+              <figcaption>The three levels of Human-Agent fLow</figcaption>
+            </figure>
+          </div>
+        </article>
+        <article id="nanda-ieee-tps-workshop" class="event-recap" aria-labelledby="ieee-workshop-title">
+          <p class="eyebrow">November 6, 2026 / San Jose</p>
+          <h3 id="ieee-workshop-title" class="event-title">NANDA IEEE TPS Workshop</h3>
+          <p>Researchers and industry practitioners gathered in San Jose to explore the emerging agentic web. The workshop included a HAL presentation and live Roblox demonstration on how people can understand and influence networks of agents.</p>
+          <p><a class="inline-link" href="../workshops/ieeetps26/">View the workshop and schedule</a></p>
+          <p class="gallery-intro">Photos from the workshop presentation and demo. Select a photo to view it full size.</p>
+          <div class="event-gallery">
+            <figure>
+              <a href="assets/events/nanda-ieee-tps-workshop-2026-11-06/hal-presentation.png" aria-label="View full-size photo of the HAL presentation at the NANDA IEEE TPS Workshop">
+                <img src="assets/events/nanda-ieee-tps-workshop-2026-11-06/hal-presentation-960.webp" width="960" height="540" loading="lazy" decoding="async" alt="Three presenters addressing the workshop audience in front of a projected Roblox agent demonstration.">
+              </a>
+              <figcaption>HAL presentation and discussion</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/events/nanda-ieee-tps-workshop-2026-11-06/roblox-agent-demo.png" aria-label="View full-size photo of the live Roblox agent demonstration">
+                <img src="assets/events/nanda-ieee-tps-workshop-2026-11-06/roblox-agent-demo-960.webp" width="960" height="538" loading="lazy" decoding="async" alt="Two presenters discussing a projected Roblox avatar view with the workshop audience seated in front.">
+              </a>
+              <figcaption>Live Roblox agent demonstration</figcaption>
+            </figure>
+            <figure>
+              <a href="assets/events/nanda-ieee-tps-workshop-2026-11-06/agent-marketplace-discussion.png" aria-label="View full-size photo of the agent marketplace discussion">
+                <img src="assets/events/nanda-ieee-tps-workshop-2026-11-06/agent-marketplace-discussion-960.webp" width="960" height="452" loading="lazy" decoding="async" alt="Two presenters holding microphones beside a projected overhead view of the Roblox agent marketplace.">
+              </a>
+              <figcaption>Discussing the agent marketplace</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="resources" class="section shell">
+      <div class="section-heading"><p class="eyebrow">Read, build, and contribute</p><h2>Research and resources</h2></div>
+      <div class="resource-grid">
+        <article class="paper-resource"><p class="eyebrow">Research paper / November 2026</p><h3>Who Watches the Swarm?</h3><p>Humans with one agent, a team of agents, and a population of agents.</p><p class="authors">Peter Danenberg, Vedh Krishnan, and Ramesh Raskar</p><a class="button primary" href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf">Read the paper <span class="file-kind">PDF</span></a></article>
+        <div class="build-resources"><a href="https://nandatown.projectnanda.org/"><h3>NANDA Town</h3><p>Explore the test environment for networks of agents.</p></a><a href="https://github.com/projnanda/nandatown"><h3>Testbed source code</h3><p>Inspect the code and contribute experiments.</p></a><a href="https://halhack.projectnanda.org/"><h3>HAL hackathon pilot</h3><p>Explore the pilot's challenge and prototype resources.</p></a><a href="https://nandahack.projectnanda.org/hackathons/halhack-pilot-nov-20-2026/projects"><h3>Kickoff projects</h3><p>Browse the November 20 pilot project gallery.</p></a><a href="https://www.youtube.com/watch?v=QLIBxC357HE"><h3>Introduction to HAL</h3><p>Watch the research talk with Danenberg, Krishnan, and Raskar.</p></a></div>
+      </div>
+    </section>
+    <section class="join"><div class="shell join-row"><div><p class="eyebrow">Take part</p><h2>Help shape the next HAL sessions.</h2><p>Tell us what you want to discuss, build, or test. Your response will help plan future sessions. This is an interest form, not an event RSVP.</p></div><a class="button light" href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Register your interest</a></div></section>
+  </main>
+  <footer class="shell site-footer"><a href="https://projectnanda.org/">Project NANDA</a><p>Human-Agent fLow (HAL)</p><a href="#main">Back to top</a></footer>
+</body>
+</html>

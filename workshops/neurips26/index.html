@@ -9,428 +9,201 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
-
-  <!-- Workshop hero image: styles scoped to the hero, leaving other sections unchanged. -->
   <link rel="preload" as="image" href="assets/img/workshop_bkg.webp" type="image/webp" />
   <style>
-    /* Cinematic image banner. The artwork is decorative, not a content image. */
     .hero.hero-image {
-      box-sizing: border-box;
-      position: relative;
-      isolation: isolate;
-      width: 100vw;
-      max-width: none;
-      margin-left: calc(50% - 50vw);
-      margin-right: calc(50% - 50vw);
+      box-sizing: border-box; position: relative; isolation: isolate;
+      width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
       padding: clamp(76px, 8vw, 116px) max(24px, calc((100vw - 1120px) / 2));
-      min-height: 680px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 20px;
-      text-align: left;
-      overflow: hidden;
-      color: #ffffff;
-      background-color: #071a39;
-      background-image:
-        linear-gradient(90deg,
-          rgba(4, 13, 34, .93) 0%,
-          rgba(5, 17, 44, .85) 32%,
-          rgba(6, 25, 58, .50) 60%,
-          rgba(4, 17, 44, .18) 100%),
-        linear-gradient(180deg,
-          rgba(2, 9, 25, .22) 0%,
-          rgba(4, 14, 34, .04) 50%,
-          rgba(3, 11, 28, .55) 100%),
-        url("assets/img/workshop_bkg.webp");
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      box-shadow: inset 0 -26px 50px -48px rgba(2, 8, 25, .85);
+      min-height: 680px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      gap: 20px; text-align: left; overflow: hidden; color: #fff; background-color: #071a39;
+      background-image: linear-gradient(90deg, rgba(4,13,34,.93) 0%, rgba(5,17,44,.85) 32%, rgba(6,25,58,.50) 60%, rgba(4,17,44,.18) 100%), linear-gradient(180deg, rgba(2,9,25,.22) 0%, rgba(4,14,34,.04) 50%, rgba(3,11,28,.55) 100%), url("assets/img/workshop_bkg.webp");
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      box-shadow: inset 0 -26px 50px -48px rgba(2,8,25,.85);
     }
-
-    /* Prevent any decorative pseudo-elements in the existing hero CSS
-       from sitting on top of the photograph or text. */
-    .hero.hero-image::before,
-    .hero.hero-image::after { content: none !important; }
-
-    .hero.hero-image .hero-title {
-      max-width: 780px;
-      margin: 0;
-      font-size: clamp(2.65rem, 5vw, 4.5rem);
-      line-height: 1.1;
-      letter-spacing: -.035em;
-      font-weight: 700;
-      color: #ffffff;
-      background: none;
-      -webkit-text-fill-color: #ffffff;
-      text-shadow: 0 3px 35px rgba(0, 9, 32, .35);
-    }
-
-    .hero.hero-image .hero-sub {
-      max-width: 710px;
-      margin: 0;
-      font-size: clamp(1.02rem, 1.8vw, 1.35rem);
-      font-weight: 400;
-      line-height: 1.6;
-      color: #d9edff;
-      -webkit-text-fill-color: #d9edff;
-    }
-
-    .hero.hero-image .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .hero.hero-image .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border: 1px solid rgba(199, 228, 255, .30);
-      border-radius: 100px;
-      background: rgba(6, 24, 54, .42);
-      color: #e3f3ff;
-      font-size: .84rem;
-      font-weight: 500;
-      line-height: 1.3;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      box-shadow: none;
-    }
-
-    .hero.hero-image .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 12px;
-      margin-top: 13px;
-    }
-    .hero.hero-image .hero-actions .btn {
-      display: inline-flex;
-      box-sizing: border-box;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 12px 18px;
-      border: 1px solid rgba(215, 235, 255, .46);
-      border-radius: 9px;
-      background: rgba(8, 31, 67, .55);
-      color: #ffffff;
-      font-size: .92rem;
-      line-height: 1.3;
-      font-weight: 600;
-      text-decoration: none;
-      box-shadow: none;
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      transition: background-color .15s ease, border-color .15s ease;
-    }
-    .hero.hero-image .hero-actions .btn:hover,
-    .hero.hero-image .hero-actions .btn:focus-visible {
-      background: rgba(17, 62, 111, .85);
-      border-color: rgba(239, 248, 255, .82);
-      color: #ffffff;
-    }
-    .hero.hero-image .hero-actions .btn-solid {
-      border-color: #ffffff;
-      background: #ffffff;
-      color: #0b2b51;
-    }
-    .hero.hero-image .hero-actions .btn-solid:hover,
-    .hero.hero-image .hero-actions .btn-solid:focus-visible {
-      border-color: #d6efff;
-      background: #d6efff;
-      color: #0b2b51;
-    }
-
+    .hero.hero-image::before,.hero.hero-image::after { content: none !important; }
+    .hero.hero-image .hero-title { max-width: 780px; margin: 0; font-size: clamp(2.65rem, 5vw, 4.5rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 700; color: #fff; background: none; -webkit-text-fill-color: #fff; text-shadow: 0 3px 35px rgba(0,9,32,.35); }
+    .hero.hero-image .hero-sub { max-width: 710px; margin: 0; font-size: clamp(1.02rem,1.8vw,1.35rem); font-weight: 400; line-height: 1.6; color: #d9edff; -webkit-text-fill-color: #d9edff; }
+    .hero.hero-image .hero-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 10px; margin-top: 8px; }
+    .hero.hero-image .chip { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid rgba(199,228,255,.30); border-radius: 100px; background: rgba(6,24,54,.42); color: #e3f3ff; font-size: .84rem; font-weight: 500; line-height: 1.3; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: none; }
+    .hero.hero-image .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px; margin-top: 13px; }
+    .hero.hero-image .hero-actions .btn { display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; min-height: 46px; padding: 12px 18px; border: 1px solid rgba(215,235,255,.46); border-radius: 9px; background: rgba(8,31,67,.55); color: #fff; font-size: .92rem; line-height: 1.3; font-weight: 600; text-decoration: none; box-shadow: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background-color .15s ease, border-color .15s ease; }
+    .hero.hero-image .hero-actions .btn:hover,.hero.hero-image .hero-actions .btn:focus-visible { background: rgba(17,62,111,.85); border-color: rgba(239,248,255,.82); color: #fff; }
+    .hero.hero-image .hero-actions .btn-solid { border-color: #fff; background: #fff; color: #0b2b51; }
+    .hero.hero-image .hero-actions .btn-solid:hover,.hero.hero-image .hero-actions .btn-solid:focus-visible { border-color: #d6efff; background: #d6efff; color: #0b2b51; }
     @media (max-width: 700px) {
-      .hero.hero-image {
-        min-height: 0;
-        padding: 76px 24px 82px;
-        gap: 17px;
-        background-position: 62% center;
-        background-image:
-          linear-gradient(90deg, rgba(4, 13, 34, .86), rgba(4, 13, 34, .70)),
-          linear-gradient(180deg, rgba(2, 8, 27, .10), rgba(2, 8, 27, .50)),
-          url("assets/img/workshop_bkg.webp");
-      }
-      .hero.hero-image .hero-title {
-        font-size: clamp(2.22rem, 8.2vw, 3.4rem);
-        letter-spacing: -.025em;
-      }
-      .hero.hero-image .hero-meta { gap: 8px; }
-      .hero.hero-image .chip { font-size: .77rem; padding: 7px 10px; }
-      .hero.hero-image .hero-actions { gap: 9px; }
-      .hero.hero-image .hero-actions .btn { min-height: 44px; font-size: .85rem; }
+      .hero.hero-image { min-height: 0; padding: 76px 24px 82px; gap: 17px; background-position: 62% center; background-image: linear-gradient(90deg,rgba(4,13,34,.86),rgba(4,13,34,.70)),linear-gradient(180deg,rgba(2,8,27,.10),rgba(2,8,27,.50)),url("assets/img/workshop_bkg.webp"); }
+      .hero.hero-image .hero-title { font-size: clamp(2.22rem,8.2vw,3.4rem); letter-spacing: -.025em; }
+      .hero.hero-image .hero-meta { gap: 8px; } .hero.hero-image .chip { font-size: .77rem; padding: 7px 10px; }
+      .hero.hero-image .hero-actions { gap: 9px; } .hero.hero-image .hero-actions .btn { min-height: 44px; font-size: .85rem; }
     }
-    @media (max-width: 420px) {
-      .hero.hero-image .hero-actions { width: 100%; align-items: stretch; }
-      .hero.hero-image .hero-actions .btn { width: 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero.hero-image .hero-actions .btn { transition: none; }
-    }
+    @media (max-width: 420px) { .hero.hero-image .hero-actions { width: 100%; align-items: stretch; } .hero.hero-image .hero-actions .btn { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .hero.hero-image .hero-actions .btn { transition: none; } }
+    .hero.hero-image .hero-location { margin: 0; color: #d9edff; font-size: .95rem; }
+    #about .themes { margin-top: 20px; }
+  </style>
+  <style>
+    #keynotes .speaker-link { color: inherit; text-decoration: none; }
+    #keynotes .speaker-link:hover h3, #keynotes .speaker-link:focus-visible h3 { text-decoration: underline; }
+    #keynotes .speaker-link { display: block; }
+    #organizers .speaker-link { display: block; color: inherit; text-decoration: none; }
+    #organizers .speaker-link:hover h3, #organizers .speaker-link:focus-visible h3 { text-decoration: underline; }
+    #keynotes .org-photo { object-fit: cover; object-position: center; }
+    #keynotes .invited-heading { margin-top: 2rem; }
+    #schedule .table-card { overflow-x: auto; }
+    #schedule .schedule { width: 100%; min-width: 850px; table-layout: auto; }
+    #schedule .schedule th, #schedule .schedule td { vertical-align: top; text-align: left; }
+    #schedule .schedule th:nth-child(-n+2), #schedule .schedule td:nth-child(-n+2) { white-space: nowrap; width: 9%; }
+    #schedule .schedule th:nth-child(3) { width: 17%; }
+    #schedule .schedule th:nth-child(4) { width: 23%; }
+    #schedule .schedule a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   </style>
 </head>
 <body>
-  <!-- Top bar -->
   <header class="topbar" id="top">
-    <div class="topbar-inner">
-      <div class="topnav-group">
-        <nav class="topnav" aria-label="Primary">
-          <a href="#about">About</a>
-          <a href="#cfp">Call for Papers</a>
-          <a href="#dates">Dates</a>
-          <a href="#keynotes">Keynotes</a>
-          <a href="#schedule">Schedule</a>
-          <a href="#organizers">Organizers</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <nav class="toplinks" aria-label="Related projects">
-          <a href="https://nanda.media.mit.edu" target="_blank" rel="noopener">NANDA @ MIT Media Lab<span class="ext" aria-hidden="true">↗</span></a>
-          <a href="https://projectnanda.org" target="_blank" rel="noopener">Open Source<span class="ext" aria-hidden="true">↗</span></a>
-          <a href="https://www.cognizant.com/us/en/ai-lab/neuro-san" target="_blank" rel="noopener">NeuroSAN<span class="ext" aria-hidden="true">↗</span></a>
-          <a href="https://mas-orchestra.salesforceresearch.ai/" target="_blank" rel="noopener">MAS Orchestra<span class="ext" aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-    </div>
+    <div class="topbar-inner"><div class="topnav-group">
+      <nav class="topnav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#papers">Accepted Papers</a>
+        <a href="#keynotes">Speakers</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#posters">Posters</a>
+        <a href="#organizers">Organizers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <nav class="toplinks" aria-label="Related projects">
+        <a href="https://worldwideagenticweb.org" target="_blank" rel="noopener">Open Agentic Web Hackathon<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://nanda.media.mit.edu" target="_blank" rel="noopener">NANDA @ MIT Media Lab<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://projectnanda.org" target="_blank" rel="noopener">Open Source<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://www.cognizant.com/us/en/ai-lab/neuro-san" target="_blank" rel="noopener">NeuroSAN<span class="ext" aria-hidden="true">↗</span></a>
+        <a href="https://mas-orchestra.salesforceresearch.ai/" target="_blank" rel="noopener">MAS Orchestra<span class="ext" aria-hidden="true">↗</span></a>
+      </nav>
+    </div></div>
   </header>
-
   <main class="page">
-    <!-- Hero -->
     <section class="hero hero-image">
       <h1 class="hero-title">1st NeurIPS Workshop on Agentic Web</h1>
       <p class="hero-sub">Decentralized, Continually-Adapting Agent Ecosystems</p>
       <div class="hero-meta">
-        <span class="chip">Atlanta, GA</span>
         <span class="chip">Sunday, December 13, 2026</span>
-        <span class="chip">Co-located with NeurIPS 2026</span>
+        <!-- Confirm time and room against the official organizer portal before publishing. -->
+        <span class="chip">8:00 AM – 5:00 PM EST</span>
+        <span class="chip">Room C102</span>
+        <span class="chip">NeurIPS 2026</span>
       </div>
+      <p class="hero-location">Georgia World Congress Center, Atlanta, GA</p>
       <div class="hero-actions">
-        <a class="btn btn-solid" href="#cfp">Call for Papers →</a>
-        <a class="btn" href="#dates">Important Dates →</a>
-        <a class="btn" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticWeb" target="_blank" rel="noopener">Submit on OpenReview ↗</a>
+        <a class="btn btn-solid" href="#schedule">View Schedule →</a>
+        <a class="btn" href="https://worldwideagenticweb.org" target="_blank" rel="noopener">Open Agentic Web Hackathon ↗</a>
+        <a class="btn" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticWeb" target="_blank" rel="noopener">Accepted Papers on OpenReview ↗</a>
       </div>
     </section>
-
-    <!-- About -->
     <section id="about" class="block">
       <h2 class="rule-title">About the Workshop</h2>
       <div class="card lead-card">
-        <p>
-          AI's basic unit of computation is shifting — from single models and individual agents toward
-          continually running, internet-scale collectives of agents that discover one another, communicate,
-          coordinate, and adapt over open networks. Studying these collectives raises questions that
-          single-agent methods do not answer: how to represent and discover agent capabilities at web scale;
-          how learning, credit assignment, and self-improvement behave over changing agent graphs; and how
-          large populations of agents coordinate, remain trustworthy, and stay safe under strategic pressure.
-        </p>
-        <p>
-          This workshop treats the <strong>networked agent collective as a first-class research object</strong>,
-          convening researchers across multi-agent and representation learning, learning theory, reinforcement
-          learning, and the societal impacts of AI — to identify the field's foundational problems and the
-          shared evaluation it needs. The open problems are fundamentally about <strong>learning and adaptation
-          rather than infrastructure</strong>, which is why NeurIPS — rather than a systems or protocols venue —
-          is the right home for this discussion.
-        </p>
-        <p>
-          The workshop will be held in <strong>Atlanta, Georgia</strong>, co-located with NeurIPS 2026.
-        </p>
+        <p>AI systems are evolving from individual models and agents toward continually operating collectives of agents that discover one another, communicate, coordinate, and adapt over open networks. These collectives raise fundamental research questions that single-agent methods do not address: how to represent and discover agent capabilities at web scale, how learning and credit assignment operate over changing agent networks, how collective capabilities emerge, and how large populations of agents remain trustworthy and safe under strategic interactions.</p>
+        <p>The workshop treats the <strong>networked agent collective as a first-class research object</strong>, bringing together researchers across multi-agent learning, representation learning, learning theory, reinforcement learning, and the societal impacts of AI. The emphasis is on the fundamental principles, algorithms, and evaluation methods needed to understand and develop decentralized, continually adapting agent ecosystems. The program spans three interconnected research themes.</p>
       </div>
-
-      <div class="focus-grid">
-        <div class="card focus">
-          <span class="badge">Evaluation</span>
-          <p>Shared benchmarks for the adaptation, stability, and emergent capability of always-on collectives, where no standard exists today.</p>
-        </div>
-        <div class="card focus">
-          <span class="badge">Learning Dynamics</span>
-          <p>Credit assignment over changing agent graphs, and when networked self-improvement converges rather than destabilizes.</p>
-        </div>
-        <div class="card focus">
-          <span class="badge">Trust &amp; Coordination</span>
-          <p>Manipulation-resistant reputation and stable coordination under strategic agents at scale.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call for Papers -->
-    <section id="cfp" class="block">
-      <h2 class="rule-title">Call for Papers</h2>
-      <p class="block-lead">
-        We invite submissions that treat the network — rather than a single model or agent — as the unit of
-        analysis. We welcome both early-stage work and more mature results, including position pieces, negative
-        results, and datasets or benchmarks. The program spans three coupled research thrusts.
-      </p>
-
       <div class="themes">
         <article class="card theme">
           <span class="theme-tag">T1</span>
           <div>
-            <h3>Representations and protocols for networked agents</h3>
-            <p>Algorithms for representing and discovering agent capabilities at web scale — capability embeddings, learned network topologies, and retrieval for discovery and resolution.</p>
+            <h3>Representations, discovery, and interoperability</h3>
+            <p>Representations of agent capabilities, capability embeddings, learned network topologies, algorithms for agent discovery and retrieval, and mechanisms for interoperability across independently developed agents at web scale.</p>
           </div>
         </article>
         <article class="card theme">
           <span class="theme-tag">T2</span>
           <div>
-            <h3>Learning, adaptation, and self-improvement at the network level</h3>
-            <p>Continual and online learning over changing agent graphs; credit assignment across the network; emergent collective intelligence; and holistic evaluation of self-improving systems.</p>
+            <h3>Learning, adaptation, and collective intelligence</h3>
+            <p>Continual and online learning over changing agent networks, distributed credit assignment, collective self-improvement, convergence and stability of networked learning, emergent capabilities, and shared benchmarks for evaluating adaptive agent collectives.</p>
           </div>
         </article>
         <article class="card theme">
           <span class="theme-tag">T3</span>
           <div>
-            <h3>Coordination, governance, and safety</h3>
-            <p>Manipulation-resistant reputation and trust; coordination that aligns large agent populations; population-scale dynamics and emergent norms; and alignment, accountability, and safety for continually running, self-modifying systems.</p>
+            <h3>Coordination, trust, and safety</h3>
+            <p>Manipulation-resistant reputation and trust, incentive mechanisms, coordination under strategic interactions, population-scale dynamics, emergent norms, governance, accountability, and alignment of continually operating and self-modifying agent systems.</p>
           </div>
         </article>
       </div>
-
-      <h3 class="sub-title">Submission Guidelines</h3>
-      <div class="submit-grid">
-        <div class="card submit">
-          <span class="badge badge-gold">Short papers</span>
-          <div class="submit-len">Up to 4 pages</div>
-          <p>Excluding references and appendices. Ideal for early-stage work, position pieces, and negative results.</p>
-        </div>
-        <div class="card submit">
-          <span class="badge badge-gold">Long papers</span>
-          <div class="submit-len">Up to 9 pages</div>
-          <p>Excluding references and appendices. For more mature results, datasets, and benchmarks.</p>
-        </div>
+    </section>
+    <section id="papers" class="block">
+      <h2 class="rule-title">Accepted Papers</h2>
+      <div class="card lead-card">
+        <p>Workshop papers and abstracts are available through OpenReview. Accepted papers are non-archival.</p>
+        <p class="submit-cta"><a class="btn btn-solid" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticWeb" target="_blank" rel="noopener">View Accepted Papers on OpenReview ↗</a></p>
       </div>
-
-      <p class="submit-cta">
-        <a class="btn btn-solid" href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticWeb" target="_blank" rel="noopener">Submit on OpenReview ↗</a>
-      </p>
-      
-      <ul class="notes">
-        <li><strong>Non-archival.</strong> Accepted papers will be available on OpenReview and are non-archival, so they may be submitted elsewhere. Accepted titles will also be posted on this website before the schedule is published.</li>
-        <li><strong>Format.</strong> Submissions must use the NeurIPS template and are reviewed <strong>double-blind</strong> through OpenReview.</li>
-        <li><strong>Scope.</strong> Position pieces, negative results, and datasets or benchmarks are welcome alongside standard research contributions.</li>
-      </ul>
     </section>
-
-    <!-- Important Dates -->
-    <section id="dates" class="block">
-      <h2 class="rule-title">Important Dates</h2>
-      <ol class="timeline">
-        <li>
-          <div class="tl-dot"></div>
-          <div class="tl-body">
-            <span class="tl-when">September 5, 2026</span>
-            <span class="tl-what">
-              Submission deadline ·
-              <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AgenticWeb" target="_blank" rel="noopener">Submit on OpenReview ↗</a>
-            </span>
-          </div>
-        </li>
-        <li>
-          <div class="tl-dot"></div>
-          <div class="tl-body"><span class="tl-when">September 5–25, 2026</span><span class="tl-what">Reviewing period</span></div>
-        </li>
-        <li>
-          <div class="tl-dot"></div>
-          <div class="tl-body"><span class="tl-when">September 29, 2026</span><span class="tl-what">Author notification</span></div>
-        </li>
-        <li>
-          <div class="tl-dot"></div>
-          <div class="tl-body"><span class="tl-when">November 13, 2026</span><span class="tl-what">Camera-ready &amp; schedule posted</span></div>
-        </li>
-        <li class="tl-highlight">
-          <div class="tl-dot"></div>
-          <div class="tl-body"><span class="tl-when">Sunday, December 13, 2026</span><span class="tl-what">Workshop, co-located with NeurIPS 2026 in Atlanta, GA</span></div>
-        </li>
-      </ol>
-      <p class="fineprint">All deadlines are 23:59 anywhere on Earth (AoE). Dates are subject to change.</p>
-    </section>
-
-    <!-- Keynote Speakers -->
     <section id="keynotes" class="block">
       <h2 class="rule-title">Keynote Speakers</h2>
-    
       <div class="org-grid">
-        <div class="card org">
-          <img class="org-photo" src="assets/img/raskar.jpg" alt="Ramesh Raskar" loading="lazy" />
-          <h3>Ramesh Raskar</h3>
-          <p>MIT Media Lab</p>
-        </div>
-    
-        <div class="card org">
-          <img class="org-photo" src="assets/img/hodjat.jpg" alt="Babak Hodjat" loading="lazy" />
-          <h3>Babak Hodjat</h3>
-          <p>Cognizant</p>
-        </div>
+        <div class="card org"><a class="speaker-link" href="https://www.media.mit.edu/people/raskar/overview/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/raskar.jpg" alt="Ramesh Raskar" loading="lazy" /><h3>Ramesh Raskar</h3></a><p>MIT Media Lab</p></div>
+        <div class="card org"><a class="speaker-link" href="https://www.cognizant.com/us/en/ai-lab/meet-the-team/babak-hodjat" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/hodjat.jpg" alt="Babak Hodjat" loading="lazy" /><h3>Babak Hodjat</h3></a><p>Cognizant</p></div>
+      </div>
+      <h2 id="invited-speakers" class="rule-title invited-heading">Invited Speakers</h2>
+      <div class="org-grid">
+        <div class="card org"><a class="speaker-link" href="https://bryanwilder.github.io/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/wilder.jpg" alt="Bryan Wilder" loading="lazy" /><h3>Bryan Wilder</h3></a><p>Carnegie Mellon University</p></div>
+        <div class="card org"><a class="speaker-link" href="https://limanling.github.io/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/li.jpg" alt="Manling Li" loading="lazy" /><h3>Manling Li</h3></a><p>Northwestern University</p></div>
+        <div class="card org"><a class="speaker-link" href="https://teamcore.seas.harvard.edu/tambe/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/tambe.jpg" alt="Milind Tambe" loading="lazy" /><h3>Milind Tambe</h3></a><p>Harvard University</p></div>
+        <div class="card org"><a class="speaker-link" href="https://bansal.sh/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/bansal.jpg" alt="Gagan Bansal" loading="lazy" /><h3>Gagan Bansal</h3></a><p>Meta Superintelligence Labs</p></div>
       </div>
     </section>
-    
-    <!-- Schedule -->
     <section id="schedule" class="block">
       <h2 class="rule-title">Schedule</h2>
-      <p class="block-lead">Tentative schedule.</p>
-      <div class="card table-card">
-        <table class="schedule">
-          <thead><tr><th>Time</th><th>Session</th></tr></thead>
-          <tbody>
-            <tr><td>00:00 – 00:15</td><td>Opening: the major transition to networked agents</td></tr>
-            <tr><td>00:15 – 01:00</td><td>Keynote 1</td></tr>
-            <tr><td>01:00 – 01:45</td><td>Contributed talks (3 × 15 min)</td></tr>
-            <tr><td>01:45 – 02:15</td><td>Coffee &amp; poster session I</td></tr>
-            <tr><td>02:15 – 03:00</td><td>Invited talks — block I (foundations and learning)</td></tr>
-            <tr><td>03:00 – 03:45</td><td>Hands-on demo of state-of-the-art agentic web tools</td></tr>
-            <tr><td>03:45 – 05:00</td><td>Lunch</td></tr>
-            <tr><td>05:00 – 05:45</td><td>Keynote 2</td></tr>
-            <tr><td>05:45 – 06:30</td><td>Invited talks — block II (economics, governance, safety)</td></tr>
-            <tr><td>06:30 – 07:00</td><td>Coffee &amp; poster session II</td></tr>
-            <tr><td>07:00 – 07:45</td><td>Contributed talks (3 × 15 min)</td></tr>
-            <tr><td>07:45 – 08:30</td><td>Moderated panel &amp; open debate: what is the unit of intelligence?</td></tr>
-            <tr><td>08:30 – 08:45</td><td>Closing: research agenda and artifact commitments</td></tr>
-          </tbody>
-        </table>
+      <p class="block-lead">Sunday, December 13, 2026 · Room C102 · All times are in EST. Program subject to change. For contributed talks, listed names are paper authors; presenting authors may differ.</p>
+      <div class="card table-card" role="region" aria-label="Workshop schedule" tabindex="0"><table class="schedule">
+        <thead><tr><th scope="col">Start Time</th><th scope="col">End Time</th><th scope="col">Session</th><th scope="col">Speaker</th><th scope="col">Title</th></tr></thead>
+        <tbody>
+          <tr><td>8:00 AM</td><td>8:15 AM</td><td>Opening</td><td>Risto Miikkulainen, Pradyumna Chari</td><td>The Major Transition to Networked Agents</td></tr>
+          <tr><td>8:15 AM</td><td>8:30 AM</td><td>Contributed Talk 1</td><td>Kavana Venkatesh, Jiaming Cui</td><td><a href="https://openreview.net/pdf?id=LC0yf2Pz2f" target="_blank" rel="noopener">Why More Agents Do Not Always Help: Empirical Power Laws of Coordination in LLM Agent Societies</a></td></tr>
+          <tr><td>8:30 AM</td><td>8:45 AM</td><td>Contributed Talk 2</td><td>Pradyumna Tambwekar, Yenchia Feng, Deep Patel, Karime Maamari</td><td><a href="https://openreview.net/pdf?id=scqapb2EZ0" target="_blank" rel="noopener">Proxifield: Decentralized Multi-Agent Communication through Semantic Proximity</a></td></tr>
+          <tr><td>8:45 AM</td><td>9:00 AM</td><td>Contributed Talk 3</td><td>Bufan Gao, James Evans, Xuechunzi Bai</td><td><a href="https://openreview.net/pdf?id=5mShERsY1S" target="_blank" rel="noopener">Cooperative Agents Specialize More but Explore Less</a></td></tr>
+          <tr><td>9:00 AM</td><td>9:30 AM</td><td>Coffee &amp; Poster Session I</td><td>—</td><td><a href="poster-session-1.html">View poster papers (11)</a></td></tr>
+          <tr><td>9:30 AM</td><td>10:15 AM</td><td>Keynote</td><td><a href="https://www.cognizant.com/us/en/ai-lab/meet-the-team/babak-hodjat" target="_blank" rel="noopener">Babak Hodjat</a></td><td>Democratizing the Creation of an Open Web-based Internet of Agents</td></tr>
+          <tr><td>10:15 AM</td><td>10:45 AM</td><td>Invited Talk</td><td><a href="https://bryanwilder.github.io/" target="_blank" rel="noopener">Bryan Wilder</a></td><td>Beliefs, behavior, and cooperation in language models</td></tr>
+          <tr><td>10:45 AM</td><td>11:15 AM</td><td>Invited Talk</td><td><a href="https://limanling.github.io/" target="_blank" rel="noopener">Manling Li</a></td><td>TBC</td></tr>
+          <tr><td>11:15 AM</td><td>12:00 PM</td><td><a href="hands-on-session.html">Hands-on Session</a></td><td>—</td><td><a href="hands-on-session.html">Demo: Constructing an agent for the Open Agentic Web</a></td></tr>
+          <tr><td>12:00 PM</td><td>1:00 PM</td><td>Lunch (included)</td><td>—</td><td>—</td></tr>
+          <tr><td>1:00 PM</td><td>1:45 PM</td><td>Keynote</td><td><a href="https://www.media.mit.edu/people/raskar/overview/" target="_blank" rel="noopener">Ramesh Raskar</a></td><td>Billions of Personal Agents vs. AGI: Which Future Wins?</td></tr>
+          <tr><td>1:45 PM</td><td>2:15 PM</td><td>Invited Talk</td><td><a href="https://teamcore.seas.harvard.edu/tambe/" target="_blank" rel="noopener">Milind Tambe</a></td><td>Agentic AI for Global Social Impact: Towards Solving the Deployment Bottleneck</td></tr>
+          <tr><td>2:15 PM</td><td>2:45 PM</td><td>Invited Talk</td><td><a href="https://bansal.sh/" target="_blank" rel="noopener">Gagan Bansal</a></td><td>Societies of Agents: Markets, Manipulation, and the Security of the Agentic Web</td></tr>
+          <tr><td>2:45 PM</td><td>3:00 PM</td><td>Contributed Talk 4</td><td>Yujiao Chen, Jean Farmer</td><td><a href="https://openreview.net/pdf?id=gElWWZdrtc" target="_blank" rel="noopener">Validating Group-Conditioned Behavior in LLM Agent Networks: Separating Group History from Cues and Reputation</a></td></tr>
+          <tr><td>3:00 PM</td><td>3:15 PM</td><td>Contributed Talk 5</td><td>Haochuan Wang</td><td><a href="https://openreview.net/pdf?id=1Z9vam6W5e" target="_blank" rel="noopener">Advertising to Agents: Measuring Description-Framing Bias in LLM Tool Selection</a></td></tr>
+          <tr><td>3:15 PM</td><td>3:30 PM</td><td>Contributed Talk 6</td><td>Yutian Wang, Sean Wan, Xuechao Wang, Shiping Chen, Luyao Zhang</td><td><a href="https://openreview.net/pdf?id=n3Cf5BCVtQ" target="_blank" rel="noopener">SoK: The Economics of Trustworthy Agentic Commerce—Information, Incentives, and Interoperability across Web2 and Web3</a></td></tr>
+          <tr><td>3:30 PM</td><td>4:00 PM</td><td>Coffee &amp; Poster Session II</td><td>—</td><td><a href="poster-session-2.html">View poster papers (11)</a></td></tr>
+          <tr><td>4:00 PM</td><td>4:45 PM</td><td>Panel</td><td><a href="https://www.media.mit.edu/people/raskar/overview/" target="_blank" rel="noopener">Ramesh Raskar</a>, <a href="https://www.cognizant.com/us/en/ai-lab/meet-the-team/babak-hodjat" target="_blank" rel="noopener">Babak Hodjat</a>, <a href="https://teamcore.seas.harvard.edu/tambe/" target="_blank" rel="noopener">Milind Tambe</a>, <a href="https://bansal.sh/" target="_blank" rel="noopener">Gagan Bansal</a></td><td>What Is the Unit of Intelligence?</td></tr>
+          <tr><td>4:45 PM</td><td>5:00 PM</td><td>Closing</td><td>Risto Miikkulainen, Pradyumna Chari</td><td>—</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section id="posters" class="block">
+      <h2 class="rule-title">Poster Sessions</h2>
+      <p class="block-lead">Sunday, December 13, 2026. All times are EST.</p>
+      <div class="submit-grid">
+        <div class="card submit">
+          <h3>Poster Session I</h3><p>9:00–9:30 AM · 11 papers</p>
+          <p><a class="btn btn-solid" href="poster-session-1.html">View papers →</a></p>
+        </div>
+        <div class="card submit">
+          <h3>Poster Session II</h3><p>3:30–4:00 PM · 11 papers</p>
+          <p><a class="btn btn-solid" href="poster-session-2.html">View papers →</a></p>
+        </div>
       </div>
     </section>
-
-    <!-- Organizers -->
     <section id="organizers" class="block">
       <h2 class="rule-title">Organizers</h2>
       <div class="org-grid">
-        <div class="card org">
-          <img class="org-photo" src="assets/img/chari.jpg" alt="Pradyumna Chari" loading="lazy" />
-          <h3>Pradyumna Chari</h3><p>MIT</p>
-        </div>
-        <div class="card org">
-          <img class="org-photo" src="assets/img/horvitz.jpg" alt="Eric Horvitz" loading="lazy" />
-          <h3>Eric Horvitz</h3><p>Microsoft</p>
-        </div>
-        <div class="card org">
-          <img class="org-photo" src="assets/img/ke.jpg" alt="Zixuan Ke" loading="lazy" />
-          <h3>Zixuan Ke</h3><p>Salesforce AI Research</p>
-        </div>
-        <div class="card org">
-          <img class="org-photo" src="assets/img/miikkulainen.jpg" alt="Risto Miikkulainen" loading="lazy" />
-          <h3>Risto Miikkulainen</h3><p>UT Austin &amp; Cognizant AI Lab</p>
-        </div>
+        <div class="card org"><a class="speaker-link" href="https://pradyumnachari.github.io" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/chari.jpg" alt="Pradyumna Chari" loading="lazy" /><h3>Pradyumna Chari</h3></a><p>MIT</p></div>
+        <div class="card org"><a class="speaker-link" href="https://erichorvitz.com/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/horvitz.jpg" alt="Eric Horvitz" loading="lazy" /><h3>Eric Horvitz</h3></a><p>Microsoft</p></div>
+        <div class="card org"><a class="speaker-link" href="https://vincent950129.github.io" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/ke.jpg" alt="Zixuan Ke" loading="lazy" /><h3>Zixuan Ke</h3></a><p>Salesforce AI Research</p></div>
+        <div class="card org"><a class="speaker-link" href="https://www.cs.utexas.edu/~risto/" target="_blank" rel="noopener"><img class="org-photo" src="assets/img/miikkulainen.jpg" alt="Risto Miikkulainen" loading="lazy" /><h3>Risto Miikkulainen</h3></a><p>UT Austin &amp; Cognizant AI Lab</p></div>
       </div>
-      <p class="fineprint">Additional invited speakers and the program committee will be announced soon.</p>
     </section>
-
-    <!-- Contact -->
     <section id="contact" class="block">
       <h2 class="rule-title">Contact</h2>
-      <div class="card lead-card">
-        <p>
-          For questions about the workshop, submissions, or participation, please reach out to the organizers at
-          <a href="mailto:pchari@media.mit.edu">pchari@media.mit.edu</a> or
-          <a href="mailto:risto@cs.utexas.edu">risto@cs.utexas.edu</a>. We are happy to hear from you.
-        </p>
-      </div>
+      <div class="card lead-card"><p>For questions about the workshop or participation, please contact <a href="mailto:pchari@media.mit.edu">pchari@media.mit.edu</a> or <a href="mailto:risto@cs.utexas.edu">risto@cs.utexas.edu</a>.</p></div>
     </section>
   </main>
 </body>
