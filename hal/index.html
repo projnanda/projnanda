@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17191c">
   <title>Human-Agent fLow (HAL) | Project NANDA</title>
-  <meta name="description" content="How can people understand, steer, and govern AI agents? Explore HAL research, the kickoff, and proposed roundtables and hackathons.">
+  <meta name="description" content="Explore Human-Agent fLow (HAL) research, experiments in Nanda Town, and ways to join demos, roundtables and hackathons.">
   <meta property="og:title" content="Human-Agent fLow (HAL) | Project NANDA">
   <meta property="og:description" content="Research and shared experiments on how people work with AI agents, from one assistant to a population of agents.">
   <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header shell">
     <a class="brand" href="https://projectnanda.org/" aria-label="Project NANDA home"><img src="../assets/home-screen-logo.svg" alt="Project NANDA" width="190" height="54"></a>
-    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#upcoming-events">Upcoming</a><a href="#previous-events">Past events</a><a href="#resources">Build</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#roadmap">Roadmap</a><a href="#upcoming-events">Upcoming</a><a href="#previous-events">Past events</a><a href="#resources">Papers &amp; tools</a></nav>
     <a class="header-interest" href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Register interest</a>
   </header>
   <main id="main">
@@ -31,14 +31,14 @@
         <h1 id="page-title">Human-Agent<br><span>fLow (HAL)</span></h1>
         <p class="hero-question">How can people understand and influence a population of AI agents?</p>
         <p class="lede">HAL explores how people work with agents, from one assistant to networks of agents built by different people. The aim is meaningful human participation as agent activity grows.</p>
-        <div class="actions"><a class="button primary" href="#watch"><span aria-hidden="true">&#9654;</span> Watch the video</a><a class="button secondary" href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf">Read the paper <span class="file-kind">PDF</span></a><a class="button secondary" href="#upcoming-events">See upcoming events</a></div>
+        <div class="actions"><a class="button primary" href="#watch"><span aria-hidden="true">&#9654;</span> Watch the video</a><a class="button secondary" href="#resources">Read the papers</a><a class="button secondary" href="#upcoming-events">Upcoming events</a></div>
       </div>
       <aside class="scales" aria-labelledby="scales-title">
         <p class="eyebrow" id="scales-title">People and agents at three scales</p>
-        <div class="scale"><span class="level">HAL 1</span><div><h2>One person, one agent</h2><p>Work on a shared task and give direct feedback.</p></div></div>
-        <div class="scale"><span class="level">HAL 2</span><div><h2>One person, a team of agents</h2><p>Change plans, roles, and budgets as the work unfolds.</p></div></div>
-        <div class="scale"><span class="level">HAL 3</span><div><h2>Many people, a population of agents</h2><p>Coordinate across different goals, owners, and authority.</p></div></div>
-        <p class="scale-note">The paper studies how human participation changes at each scale.</p>
+        <div class="scale"><span class="level">HAL 1</span><div><h2>One person, one agent (1:1)</h2><p>See the agent's next step and redirect it before it acts.</p></div></div>
+        <div class="scale"><span class="level">HAL 2</span><div><h2>One person, a team of agents (1:N)</h2><p>Change plans, roles, and budgets as the work unfolds.</p></div></div>
+        <div class="scale"><span class="level">HAL 3</span><div><h2>Many people, many agents (M:N)</h2><p>Resolve disagreements and decide together who can change the rules.</p></div></div>
+        <p class="scale-note"><a href="#building-together">See how our team built a game with agents.</a></p>
       </aside>
     </section>
 
@@ -55,7 +55,7 @@
       <figure class="flow-figure">
         <a href="assets/flow-channel.png"><img src="assets/flow-channel.png" width="1645" height="1479" loading="lazy" decoding="async" alt="Graph of human complexity against agent-network complexity. HAL 1, HAL 2, and HAL 3 progress within a diagonal flow channel between oversight that exceeds need and oversight that cannot keep up."></a>
         <figcaption>
-          <p>Human participation and oversight need to adapt as agent networks become more complex. The paper's graph shows HAL 1, HAL 2, and HAL 3 within the flow channel.</p>
+          <p>Reviewing every routine step can slow people down. When agents act too quickly, people can lose the chance to intervene. In the flow channel, the decisions people need to make fit the time, skills, tools, and authority they have.</p>
           <p class="figure-links"><a href="assets/flow-channel.png">View the full-size graph</a><span>Source: <a href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf#page=2">Who Watches the Swarm?, Figure 1</a></span></p>
         </figcaption>
       </figure>
@@ -75,40 +75,71 @@
       </div>
     </section>
 
-    <section id="discussions" class="section shell">
-      <div class="section-heading"><p class="eyebrow">Proposed roundtables and hackathons</p><h2>Proposed roundtables<br>and hackathons</h2><p>We propose regular sessions that combine discussion, guided building, and demos. Participants could return with improved agents and oversight tools and compare what they learned.</p></div>
-      <p class="eyebrow">Proposed discussion topics</p>
-      <div class="topic-grid">
-        <article><h3>Human interaction and agency</h3><p>How can people steer agent teams during a task, correct behavior, and build their own skills?</p></article>
-        <article><h3>Oversight and evaluation</h3><p>Which cases need a person, and how can experiments reveal what monitors miss?</p></article>
-        <article><h3>Governance and emergent behavior</h3><p>Who can change the rules, and how can people study behavior that no participant explicitly designed?</p></article>
+    <section id="roadmap" class="section shell" aria-labelledby="roadmap-title">
+      <div class="section-heading">
+        <p class="eyebrow">Work in progress</p>
+        <h2 id="roadmap-title">HAL roadmap</h2>
+        <p>How can teams keep making decisions together as agents take on more of the work? Our roadmap connects the tools people build with the research needed to evaluate them.</p>
       </div>
-      <div class="session-note"><p><strong>Topics are proposed discussion areas.</strong> The public proposal is to meet every other month in Mountain View and Cambridge. Dates and venues for the recurring series are still being planned. The next scheduled events are listed below.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Share your interests in the planning form</a></div>
+      <div class="topic-grid">
+        <article>
+          <h3>Technology and hackathons</h3>
+          <p>Try the <a href="https://nandatown.projectnanda.org/contribute#onboarding">Nanda Town walkthrough</a> or build a tool for HALHack. Show how a person can change a goal and how the agents that depend on it update their plans.</p>
+        </article>
+        <article>
+          <h3>Research</h3>
+          <p>Develop benchmarks for human agency. Measure missed decisions, interruptions, and fatigue. Test when agents agree too readily with a person or share the same blind spot.</p>
+        </article>
+        <article>
+          <h3>Outreach</h3>
+          <p>We invite startups, research groups, and creative teams to share a demo at a webinar or roundtable. Bring a case where several people and agents had different goals.</p>
+        </article>
+      </div>
+      <article id="building-together" class="session-note" aria-labelledby="building-together-title">
+        <p class="eyebrow">An early HAL 3 example</p>
+        <h3 id="building-together-title" class="event-title">Building a game while playing it</h3>
+        <p>While testing a multiplayer game we were building, we talked through changes on Discord. Agents picked up suggestions from voice and text channels, built the changes, and tested them. Sometimes we could try a new feature before we finished discussing it.</p>
+        <p>We are studying how that collaboration worked. Could a design team try several versions of an idea during a critique? Could scientists ask agents to check competing explanations while the team discusses the evidence?</p>
+      </article>
     </section>
 
     <section id="upcoming-events" class="section shell" aria-labelledby="upcoming-title">
       <div class="section-heading">
-        <p class="eyebrow">Join the next HAL sessions</p>
-        <h2 id="upcoming-title">Upcoming events</h2>
-        <p>Join Peter Danenberg, Ramesh Raskar, and Vedh Krishnan to discuss how people can understand and influence networks of AI agents.</p>
+        <p class="eyebrow">Take part</p>
+        <h2 id="upcoming-title">Upcoming events and proposals</h2>
       </div>
       <div class="upcoming-grid">
-        <article class="upcoming-card" aria-labelledby="neurips-social-title">
-          <p class="eyebrow"><time datetime="2026-12-12">Saturday, December 12, 2026</time></p>
-          <h3 id="neurips-social-title">NeurIPS social: Human-Agent fLow</h3>
-          <p class="event-time"><time datetime="2026-12-12T16:00:00-05:00">4:00 to 5:00 PM Eastern</time><br>In person / Atlanta, Georgia</p>
-          <p>An informal gathering to discuss HAL research, NANDA Town, human oversight, and ideas for future collaborations.</p>
-          <p class="event-note">An independently organized community gathering, not an official NeurIPS event.</p>
-          <a class="button primary" href="https://luma.com/v5hh8375" aria-label="Request to join on Luma: NeurIPS HAL social">Request to join on Luma <span aria-hidden="true">&#8599;</span></a>
+        <article class="upcoming-card" aria-labelledby="hal-online-title">
+          <p class="eyebrow"><time datetime="2027-01-12">Tuesday, January 12, 2027</time></p>
+          <h3 id="hal-online-title">HAL 1 demos and live Q&amp;A</h3>
+          <p class="event-time"><time datetime="2027-01-12T12:00:00-05:00">Noon to 1 PM Eastern</time><br>9 to 10 AM Pacific / Online</p>
+          <p>Join Peter Danenberg, Ramesh Raskar, and Vedh Krishnan for a look at Nanda Town and the Roblox prototype. Bring a question about how people can steer agents as they work.</p>
+          <p class="event-note">Registration requires host approval. Luma provides joining details to approved guests.</p>
+          <a class="button primary" href="https://luma.com/vvcu4eza">Request to join on Luma</a>
+        </article>
+        <article id="discussions" class="upcoming-card" aria-labelledby="roundtables-title">
+          <p class="eyebrow">Proposed series</p>
+          <h3 id="roundtables-title">Roundtables and hackathons</h3>
+          <p class="event-time">Mountain View and Cambridge<br>Dates and venues to be confirmed</p>
+          <p>We are exploring sessions every other month. Teams could bring a research question, build a prototype, and test it again at the next session.</p>
+          <p class="event-note">Suggest a way to spot what monitors miss, resolve a disagreement, or study behavior that no participant planned.</p>
+          <a class="button secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Suggest a topic or demo</a>
         </article>
       </div>
-      <p class="upcoming-registration">Registration requires host approval. Approved guests receive venue details through Luma.</p>
     </section>
 
     <section id="previous-events" class="section kickoff" aria-labelledby="events-title">
       <div class="shell">
         <h2 id="events-title">Previous events and photos</h2>
-        <div class="kickoff-grid">
+        <article id="atlanta-dinner" class="kickoff-grid" aria-labelledby="neurips-social-title">
+          <div><p class="eyebrow"><time datetime="2026-12-12">December 12, 2026</time> / Atlanta</p><h3 id="neurips-social-title" class="event-title">HAL dinner during NeurIPS</h3></div>
+          <div>
+            <p>Participants discussed which decisions agents should bring to a person's attention and how early someone would need to step in to change the outcome.</p>
+            <p>The community organized the dinner independently. The NeurIPS Foundation did not sponsor or endorse it, and it was not an official NeurIPS event.</p>
+            <a class="inline-link" href="https://luma.com/v5hh8375">View the past dinner on Luma</a>
+          </div>
+        </article>
+        <div class="kickoff-grid event-recap">
           <div><p class="eyebrow">November 20, 2026 / Mountain View</p><h3 id="kickoff-title" class="event-title">The HAL kickoff at Google</h3><p>The kickoff at Google Mountain View, held with the Gemini Meetup community, received more than 600 registrations, according to the public recap.</p></div>
           <div><p>Participants explored monitors that escalate uncertain cases, experiments on false claims affecting agents' purchasing decisions, and tools that flag suspicious activity with evidence for human review.</p><p>Peter Danenberg, Ramesh Raskar, and Vedh Krishnan are exploring how people understand and influence networks of independently built agents.</p><a class="inline-link" href="https://www.linkedin.com/posts/raskar_our-november-20-nanda-human-agent-flow-hal-ugcPost-7531406967580475392-BDht/">Read Ramesh Raskar's public recap</a></div>
         </div>
@@ -204,8 +235,39 @@
     <section id="resources" class="section shell">
       <div class="section-heading"><p class="eyebrow">Read, build, and contribute</p><h2>Research and resources</h2></div>
       <div class="resource-grid">
-        <article class="paper-resource"><p class="eyebrow">Research paper / November 2026</p><h3>Who Watches the Swarm?</h3><p>Humans with one agent, a team of agents, and a population of agents.</p><p class="authors">Peter Danenberg, Vedh Krishnan, and Ramesh Raskar</p><a class="button primary" href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf">Read the paper <span class="file-kind">PDF</span></a></article>
-        <div class="build-resources"><a href="https://nandatown.projectnanda.org/"><h3>NANDA Town</h3><p>Explore the test environment for networks of agents.</p></a><a href="https://github.com/projnanda/nandatown"><h3>Testbed source code</h3><p>Inspect the code and contribute experiments.</p></a><a href="https://halhack.projectnanda.org/"><h3>HAL hackathon pilot</h3><p>Explore the pilot's challenge and prototype resources.</p></a><a href="https://nandahack.projectnanda.org/hackathons/halhack-pilot-nov-20-2026/projects"><h3>Kickoff projects</h3><p>Browse the November 20 pilot project gallery.</p></a><a href="https://www.youtube.com/watch?v=QLIBxC357HE"><h3>Introduction to HAL</h3><p>Watch the research talk with Danenberg, Krishnan, and Raskar.</p></a></div>
+        <div>
+          <article class="paper-resource" id="copies">
+            <p class="eyebrow">Working draft 2 / December 2026</p>
+            <h3>Copies don't add up</h3>
+            <p>What can crowd work teach us about agents checking one another? In a simulated market, monitors with shared blind spots sent fewer cases to people and missed more fraud.</p>
+            <p class="authors">Peter Danenberg, Vedh Krishnan, and Ramesh Raskar</p>
+            <div class="figure-links">
+              <a href="https://klutometis.github.io/who-watches-the-swarm/crowd-work.pdf">Full draft (PDF)</a>
+              <a href="https://klutometis.github.io/who-watches-the-swarm/crowd-work-summary.pdf">Executive summary</a>
+              <a href="https://klutometis.github.io/who-watches-the-swarm/crowd-work-carousel.pdf">Visual guide</a>
+            </div>
+          </article>
+          <article class="paper-resource session-note" id="swarm">
+            <p class="eyebrow">Position paper / November 2026</p>
+            <h3>Who Watches the Swarm?</h3>
+            <p>The paper introduces the three levels of HAL and proposes how to group agent activity into decisions people can review in time.</p>
+            <p class="authors">Peter Danenberg, Vedh Krishnan, and Ramesh Raskar</p>
+            <div class="figure-links">
+              <a href="../workshops/ieeetps26/assets/papers/who-watches-the-swarm.pdf">Full paper (PDF)</a>
+              <a href="https://klutometis.github.io/who-watches-the-swarm/executive-summary.pdf">Executive summary</a>
+              <a href="https://klutometis.github.io/who-watches-the-swarm/flow-channel.pdf">Flow diagram</a>
+            </div>
+          </article>
+        </div>
+        <div class="build-resources">
+          <a href="https://nandatown.projectnanda.org/"><h3>Nanda Town</h3><p>Explore the test environment for networks of agents.</p></a>
+          <a href="https://github.com/projnanda/nandatown-oss"><h3>Host Nanda Town</h3><p>Get the open-source code and setup instructions.</p></a>
+          <a href="https://github.com/projnanda/nandatown"><h3>Testbed source code</h3><p>Inspect the code and contribute experiments.</p></a>
+          <a href="https://halhack.projectnanda.org/"><h3>HALHack</h3><p>Explore the pilot's challenge and prototype resources.</p></a>
+          <a href="https://nandahack.projectnanda.org/hackathons/halhack-pilot-nov-20-2026/projects"><h3>Kickoff projects</h3><p>Browse the November 20 pilot project gallery.</p></a>
+          <a href="https://www.youtube.com/watch?v=QLIBxC357HE"><h3>Introduction to HAL</h3><p>Watch the research talk with Danenberg, Krishnan, and Raskar.</p></a>
+          <a href="https://www.media.mit.edu/projects/halnanda/overview/"><h3>HAL at the MIT Media Lab</h3><p>Read the research overview from the Media Lab's Nanda Program.</p></a>
+        </div>
       </div>
     </section>
     <section class="join"><div class="shell join-row"><div><p class="eyebrow">Take part</p><h2>Help shape the next HAL sessions.</h2><p>Tell us what you want to discuss, build, or test. Your response will help plan future sessions. This is an interest form, not an event RSVP.</p></div><a class="button light" href="https://docs.google.com/forms/d/e/1FAIpQLSfmTdKvYDmld6FeCFmpQeQUUY1Yt6I9w_V42_O3_tY7mgLtuw/viewform">Register your interest</a></div></section>
